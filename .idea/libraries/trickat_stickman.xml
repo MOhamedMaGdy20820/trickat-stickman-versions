@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="trickat-stickman">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/trickat-stickman.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
