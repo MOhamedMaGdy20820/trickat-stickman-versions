@@ -228,11 +228,17 @@ ARM = {  # left arm: (elbow, hand, show_hand); the right arm is mirrored
     'push': ((-120, -270), (-190, -262), True), 'up': ((-138, -392), (-150, -500), True),
     'shrug': ((-132, -246), (-184, -312), True), 'cross': ((-70, -236), (40, -262), True),
     'wave': ((-150, -330), (-176, -446), True), 'head': ((-150, -380), (-86, -470), True),
-    'point': ((-150, -300), (-236, -306), True)}
+    'point': ((-150, -300), (-236, -306), True),
+    'spear_up': ((-132, -392), (-150, -500), True), 'throw_back': ((-82, -286), (-188, -350), True),
+    'throw_forward': ((-138, -318), (-250, -286), True), 'rub': ((-92, -232), (-26, -202), True),
+    'cower': ((-120, -300), (-72, -390), True)}
 POSES = dict(idle=('down', 'down'), present=('down', 'present'), explain=('gesture', 'down'), think=('down', 'chin'),
              pockets=('pocket', 'pocket'), celebrate=('up', 'up'), shrug=('shrug', 'shrug'), point=('down', 'point'),
              hips=('hip', 'hip'), hold=('hold', 'hold'), tiphat=('down', 'hat'), wave=('down', 'wave'), arms_crossed=('cross', 'cross'),
-             facepalm=('down', 'head'), stressed=('head', 'head'), push=('down', 'push'), present_left=('present', 'down'))
+             facepalm=('down', 'head'), stressed=('head', 'head'), push=('down', 'push'), present_left=('present', 'down'),
+             spear_up=('down', 'spear_up'), spear_hold=('down', 'spear_up'), holding_spear=('down', 'spear_up'),
+             hunting_throw=('throw_back', 'throw_forward'), rubbing_sticks=('rub', 'rub'), making_fire=('rub', 'rub'),
+             cowering_fear=('cower', 'cower'), hiding=('cower', 'cower'))
 EMOTIONS = {  # eyes, mouth, brow, brow_tilt, extras
     'neutral': ('dot', 'smile', 0.0, 0.0, {}), 'calm': ('dot', 'flat', 0.0, 0.0, {}),
     'happy': ('closed', 'open', 0.3, 0.0, {}), 'smile': ('dot', 'smile', 0.2, 0.0, {}),
@@ -255,9 +261,15 @@ def make_look(d):
         d.setdefault('skin_d', SKINS[sk][1]); d['skin'] = SKINS[sk][0]
     else:
         d['skin'] = sk; d.setdefault('skin_d', shade(sk, .84))
-    d.setdefault('outfit', 'suit'); d.setdefault('color', d.get('suit', '#3B4660'))
+    outfit = d.get('outfit', 'suit'); d.setdefault('outfit', outfit)
+    stone_color = {'caveman': '#8B5A3C', 'cavewoman': '#A66B3C'}.get(outfit, '#3B4660')
+    d.setdefault('color', d.get('suit', stone_color))
     d['suit'] = d['color']; d.setdefault('suit_d', shade(d['color'], .74))
-    d.setdefault('shirt', '#F4EFE2'); d.setdefault('tie', '#A8232B'); d.setdefault('hair', 'short')
+    d.setdefault('shirt', '#F4EFE2'); d.setdefault('tie', '#A8232B')
+    if outfit in ('caveman', 'cavewoman'):
+        d.setdefault('hair', 'messy'); d.setdefault('hair_col', '#5A3A22')
+        if outfit == 'caveman': d.setdefault('beard', True)
+    else: d.setdefault('hair', 'short')
     d.setdefault('hair_col', '#1C1B22'); d.setdefault('hat_col', '#2E2E38'); d.setdefault('hat_band', '#7E1C24')
     if d.get('hat') is True: d['hat'] = 'fedora'
     return d
@@ -312,8 +324,31 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         nk = skia.Path(); nk.addArc(skia.Rect(-34, BODY_TOP - 30, 34, BODY_TOP + 26), 20, 140); c.drawPath(nk, ink(lw * .7))
         if outfit == 'sweater':
             for yy in (BODY_BOT - 22,): c.drawLine(-84, yy, 84, yy, ink(lw * .6))
+    elif outfit in ('caveman', 'cavewoman'):
+        if outfit == 'caveman':
+            bare = skia.Path(); bare.moveTo(-84, BODY_TOP + 2); bare.lineTo(-16, BODY_TOP + 2); bare.lineTo(-54, BODY_BOT); bare.lineTo(-84, BODY_BOT); bare.close()
+            c.drawPath(bare, fp(spec['skin']))
+            pelt = skia.Path(); pelt.moveTo(-8, BODY_TOP + 2); pelt.lineTo(84, BODY_TOP + 2); pelt.lineTo(84, BODY_BOT - 4)
+            for i in range(5): pelt.lineTo(84 - (i + 1) * 23, BODY_BOT + (10 if i % 2 else -4))
+            pelt.lineTo(-54, BODY_BOT); pelt.close()
+        else:
+            pelt = skia.Path(); pelt.moveTo(-84, BODY_TOP + 2); pelt.lineTo(84, BODY_TOP + 2); pelt.lineTo(84, BODY_BOT - 4)
+            for i in range(6): pelt.lineTo(84 - (i + 1) * 28, BODY_BOT + (10 if i % 2 else -4))
+            pelt.lineTo(-84, BODY_BOT); pelt.close()
+        c.drawPath(pelt, fp(spec['suit_d'])); c.drawPath(pelt, ink(lw * .55))
+        c.save(); c.clipPath(pelt, doAntiAlias=True)
+        for (sx, sy, sr) in ((-52, BODY_TOP + 58, 17), (24, BODY_TOP + 92, 20), (58, BODY_TOP + 164, 14), (-22, BODY_TOP + 194, 18)):
+            c.drawOval(skia.Rect(sx - sr, sy - sr * .7, sx + sr, sy + sr * .7), fp('#4E3424', 150))
+        c.restore()
+        poly(c, [(-84, BODY_BOT - 58), (84, BODY_BOT - 58), (84, BODY_BOT - 46), (-84, BODY_BOT - 46)], '#5E3A22', lw * .5)
+        for k in range(6): c.drawLine(-70 + k * 28, BODY_BOT - 48, -64 + k * 28, BODY_BOT - 22, ink(lw * .45, '#D8C8A0'))
     if spec.get('hanky'): poly(c, [(30, BODY_TOP + 96), (52, BODY_TOP + 92), (48, BODY_TOP + 76), (40, BODY_TOP + 86), (33, BODY_TOP + 76)], spec['hanky'], lw * .55)
     c.restore(); c.drawPath(body, ink(lw))
+    if outfit == 'cavewoman':
+        skirt = skia.Path(); skirt.moveTo(-74, BODY_BOT - 30); skirt.lineTo(74, BODY_BOT - 30)
+        skirt.lineTo(100, BODY_BOT + 34); skirt.quadTo(0, BODY_BOT + 52, -100, BODY_BOT + 34); skirt.close()
+        shape(c, skirt, spec['suit_d'], lw)
+        for k in range(7): c.drawLine(-82 + k * 27, BODY_BOT + 20, -78 + k * 27, BODY_BOT + 52, ink(lw * .45))
     for side, a in ((-1, arms[0]), (1, arms[1])):
         e, h, show = _arm(a); m = 1 if side < 0 else -1
         sx, sy = SHOULDER[0] * m, SHOULDER[1]; ex, ey, hx_, hy_ = e[0] * m, e[1], h[0] * m, h[1]
@@ -341,6 +376,15 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         shn = skia.Path(); shn.addArc(skia.Rect(-R + 20, -R + 14, R - 20, R - 14), 208 if light < 0 else 282, 50); c.drawPath(shn, ink(lw * 1.3, (92, 96, 122)))
     elif hair in ('short', 'bun', 'long', 'curly'):
         _hair_cap(c, R, face, spec['hair_col'], lw, -58 if hair != 'curly' else -66)
+    elif hair == 'messy':
+        hp = skia.Path(); hp.moveTo(-R - 6, -8)
+        for (px, py) in ((-R - 16, -52), (-R + 6, -38), (-R + 2, -88), (-54, -56), (-36, -104),
+                         (0, -66), (32, -110), (54, -58), (R - 8, -92), (R - 2, -40), (R + 16, -58)):
+            hp.lineTo(px, py)
+        hp.lineTo(R + 6, -8); hp.quadTo(0, -42, -R - 6, -8); hp.close()
+        shape(c, hp, spec['hair_col'], lw)
+        for (x0, y0, x1, y1) in ((-86, -54, -104, -80), (-28, -88, -20, -116), (44, -94, 58, -124), (88, -48, 108, -66)):
+            c.drawLine(x0, y0, x1, y1, ink(lw * .75))
     c.drawPath(head, ink(lw))
     if hat == 'fedora':
         crown = skia.Path(); crown.moveTo(-R + 6, -56); crown.cubicTo(-R - 2, -R - 82, R + 2, -R - 82, R - 6, -56); crown.close()

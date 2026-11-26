@@ -145,6 +145,50 @@ def street_lamp(c, x, y_base, y_top):
     poly(c, [(x - 48, y_top - 72), (x + 48, y_top - 72), (x, y_top - 112)], '#2B2D3C', LW); line(c, x - 40, y_top + 4, x + 40, y_top + 4, LW)
 
 
+def rough_rock(c, x, y, r, v='#7A756B', seed=1, w=LW * .8):
+    rnd = random.Random(seed)
+    pts = []
+    for i in range(10):
+        a = 2 * math.pi * i / 10; k = rnd.uniform(.74, 1.12)
+        pts.append((x + r * k * math.cos(a), y + r * .76 * k * math.sin(a)))
+    poly(c, pts, v, w)
+    for i in (1, 4, 7):
+        q = pts[i]; c.drawLine(x - r * .12, y - r * .1, q[0], q[1], ink(w * .6, shade(v, .78), 150))
+    return pts
+
+
+def primitive_tree(c, x, y, s, time, seed=2):
+    rnd = random.Random(seed); leaf = dict(night='#2C4A3C', dusk='#4C5B3E', day='#4E7A48')[time]
+    tx, ty = x + rnd.uniform(-20, 20) * s, y - 260 * s
+    trunk = skia.Path(); trunk.moveTo(x - 16 * s, y); trunk.quadTo(x + 6 * s, y - 130 * s, tx, ty)
+    trunk.lineTo(tx + 12 * s, ty); trunk.quadTo(x + 26 * s, y - 130 * s, x + 18 * s, y); trunk.close()
+    shape(c, trunk, '#6B4A2E', LW * .9)
+    for i in range(8):
+        a = math.radians(198 + i * 22 + rnd.uniform(-4, 4)); ex = tx + 150 * s * math.cos(a); ey = ty + 95 * s * math.sin(a)
+        fr = skia.Path(); fr.moveTo(tx, ty); fr.quadTo(tx + 80 * s * math.cos(a), ty - 40 * s + 40 * s * math.sin(a), ex, ey)
+        c.drawPath(fr, ink(22 * s, INK)); c.drawPath(fr, ink(12 * s, leaf))
+    c.drawCircle(tx, ty, 7 * s, fp('#C39A45'))
+
+
+def volcano_peak(c, x, base, w, h, time, active=True):
+    v = dict(night='#252447', dusk='#4A375C', day='#7A6A68')[time]
+    poly(c, [(x - w / 2, base), (x - w * .24, base - h * .68), (x - w * .12, base - h * .94),
+             (x + w * .12, base - h), (x + w * .24, base - h * .7), (x + w / 2, base)], v, LW * .8)
+    poly(c, [(x - w * .12, base - h * .94), (x + w * .12, base - h), (x + w * .08, base - h + 18), (x - w * .08, base - h + 14)], '#2C2630', LW * .5)
+    if not active: return None
+    lava = skia.Path(); lava.moveTo(x + 8, base - h + 6); lava.quadTo(x + 34, base - h * .5, x + 18, base - h * .18)
+    lava.quadTo(x + 8, base - h * .36, x - 16, base - h * .6); lava.close(); c.drawPath(lava, fp('#FF7A3C', 220))
+    return (x + 4, base - h - 6, 130, '#FF6A32', 90)
+
+
+def reeds(c, x, y, n=5, s=1.0, seed=1):
+    rnd = random.Random(seed)
+    for i in range(n):
+        bx = x + (i - (n - 1) / 2) * 18 * s; h = rnd.uniform(90, 160) * s; ex = bx + rnd.uniform(-28, 28) * s
+        line(c, bx, y, ex, y - h, 10 * s, INK); line(c, bx, y, ex, y - h, 5 * s, '#4E7A48')
+        oval(c, ex - 7 * s, y - h - 20 * s, ex + 7 * s, y - h + 14 * s, '#7A4A2E', LW * .4)
+
+
 # ---------------------------------------------------------------- sets
 WALLS = dict(green=('#2F5449', '#2A4C42'), blue=('#2E3E66', '#283759'), plum=('#4A2F52', '#412948'), teal=('#22545A', '#1E4A50'),
              sand=('#C9A97A', '#B9986A'), grey=('#4A4E5A', '#41454F'), cream=('#E8DCC0', '#DACDAE'), brick=('#8A4A3A', '#7A3F31'))
@@ -318,5 +362,88 @@ def set_map(c, o):
     return dict(floor=None, ambient=None, lights=[], bulbs=[])
 
 
+def set_stone_age_cave(c, o):
+    time = o.get('time', 'night'); fire = bool(o.get('fire', o.get('firelight', True)))
+    rnd = random.Random(o.get('seed', 11))
+    c.drawRect(skia.Rect(-900, -600, W + 900, H + 700), fp('#24212A'))
+    left = [(-900, -600), (300, -600)]
+    for j in range(9): left.append((230 + rnd.uniform(-70, 90), -600 + (j + 1) * 175))
+    left += [(-900, 1100)]; poly(c, left, '#413A44', LW)
+    right = [(W + 900, -600), (1560, -600)]
+    for j in range(9): right.append((1650 + rnd.uniform(-90, 70), -600 + (j + 1) * 175))
+    right += [(W + 900, 1100)]; poly(c, right, '#342F3B', LW)
+    ceil = [(-900, -600), (W + 900, -600), (W + 900, -60)]
+    for j in range(12): ceil.append((W + 900 - (j + 1) * (W + 1800) / 12, -40 + rnd.uniform(-90, 110)))
+    ceil += [(-900, -60)]; poly(c, ceil, '#292530', LW)
+    floor = [(-900, 900)]
+    for j in range(16): floor.append((-900 + (j + 1) * (W + 1800) / 16, 900 + rnd.uniform(-28, 38)))
+    floor += [(W + 900, H + 700), (-900, H + 700)]; poly(c, floor, '#5A4E49', LW)
+    for i in range(14):
+        rough_rock(c, rnd.uniform(-100, W + 100), rnd.uniform(940, 1060), rnd.uniform(16, 42),
+                   rnd.choice(['#6B5B51', '#4F4747', '#7A675A']), i + 31, LW * .5)
+    for i in range(9):
+        x, y = rnd.uniform(100, W - 100), rnd.uniform(120, 780)
+        line(c, x, y, x + rnd.uniform(-60, 60), y + rnd.uniform(30, 90), LW * .6, '#1E1B23', 160)
+    if fire:
+        from .props import ic_boulder, ic_campfire, ic_cave_painting
+        for i, (bx, by, br) in enumerate(((700, 930, 72), (1240, 950, 58))):
+            c.save(); c.translate(bx, by); c.scale(br / 150, br / 150); ic_boulder(c, 0.0, {'seed': i + 4}); c.restore()
+        c.save(); c.translate(960, 900); c.scale(.92, .92); ic_campfire(c, 0.0, {}); c.restore()
+        if o.get('paintings', True):
+            c.save(); c.translate(420, 430); c.rotate(-3); c.scale(.72, .72); ic_cave_painting(c, 0.0, {}); c.restore()
+        lights = [('pool', 960, 830, 760, .95), ('oval', 960, 1000, 520, 150, .72)]
+        bulbs = [(960, 790, 430, '#FF8A3C', 88), (960, 750, 190, '#FFE0A0', 150)]
+    else:
+        lights = [('pool', 960, 620, 420, .35)]; bulbs = []
+    return dict(floor=1010, ambient='#3B3552' if time == 'night' else AMBIENT[time], lights=lights, bulbs=bulbs,
+                spots=[(520, 1010), (960, 1010), (1400, 1010)])
+
+
+def set_prehistoric_savanna(c, o):
+    time = o.get('time', 'day'); sky(c, time, 760)
+    if time == 'night': stars(c); moon(c, 1500, 150, 38)
+    elif time == 'day': sun(c, 1560, 160, 64); cloud(c, 520, 220, 1.1, '#FFFFFF', 235)
+    else: cloud(c, 700, 260, 1.1, '#E58A7A')
+    glow = volcano_peak(c, 1490, 780, 520, 360, time, bool(o.get('volcano', True)))
+    volcano_peak(c, 430, 780, 430, 220, time, False)
+    c.drawRect(skia.Rect(-900, 780, W + 900, H + 700), sp(linear(0, 780, 0, H, [hx('#A67247'), hx('#6E472E')])))
+    line(c, -900, 780, W + 900, 780, LW); rnd = random.Random(o.get('seed', 4))
+    for i in range(46):
+        x, y = rnd.uniform(-100, W + 100), rnd.uniform(820, 1070)
+        c.drawOval(skia.Rect(x, y, x + rnd.uniform(8, 28), y + rnd.uniform(3, 9)), fp(rnd.choice(['#C29668', '#5E3D28', '#D0A874']), 180))
+    for (x, y, s_, sd) in ((180, 900, 1.1, 3), (1720, 930, .95, 5), (1280, 860, .68, 7)):
+        primitive_tree(c, x, y, s_, time, sd)
+    return dict(floor=1010, ambient=None if time == 'day' else AMBIENT[time],
+                lights=[] if time == 'day' else [('pool', 960, 760, 1100, .62)],
+                bulbs=[glow] if glow and time != 'day' else [], spots=[(520, 1010), (960, 1010), (1400, 1010)])
+
+
+def set_river_valley_ancient(c, o):
+    time = o.get('time', 'day'); sky(c, time, 700)
+    if time == 'night': stars(c); moon(c, 1580, 140, 34)
+    elif time == 'day': sun(c, 1540, 150, 58); cloud(c, 480, 190, .9, '#FFFFFF', 225)
+    else: cloud(c, 700, 250, 1.0, '#E58A7A')
+    far = dict(night='#282B52', dusk='#514066', day='#8CA092')[time]
+    poly(c, [(-900, 720), (120, 540), (520, 650), (960, 470), (1390, 640), (W + 900, 520), (W + 900, 900), (-900, 900)], far, LW * .7)
+    water = dict(night=('#1B3C72', '#122856'), dusk=('#6A5BA4', '#3C4278'), day=('#6EB4D8', '#3C7FAA'))[time]
+    c.drawRect(skia.Rect(-900, 720, W + 900, 930), sp(linear(0, 720, 0, 930, [hx(water[0]), hx(water[1])])))
+    line(c, -900, 720, W + 900, 720, LW); line(c, -900, 930, W + 900, 930, LW)
+    for i in range(28):
+        yy = 744 + i * 6.4; xx = (i * 251) % (W + 500) - 250
+        c.drawLine(xx, yy, xx + 54 + (i % 4) * 24, yy, ink(3.5, '#F2EEE8' if time != 'day' else '#FFFFFF', 120 - i * 2))
+    bank = [(-900, 908)]
+    for j in range(16): bank.append((-900 + (j + 1) * (W + 1800) / 16, 908 + random.Random(o.get('seed', 6) + j).uniform(-22, 30)))
+    bank += [(W + 900, H + 700), (-900, H + 700)]; poly(c, bank, '#8A6C48', LW)
+    rnd = random.Random(o.get('seed', 6))
+    for i in range(10):
+        rough_rock(c, rnd.uniform(-80, W + 80), rnd.uniform(930, 1060), rnd.uniform(20, 52),
+                   rnd.choice(['#776A5D', '#5E5A58', '#938174']), i + 41, LW * .6)
+    for i, x in enumerate((120, 360, 1540, 1800)): reeds(c, x, 932, 6, .9 + (i % 2) * .2, i + 9)
+    return dict(floor=1010, ambient=None if time == 'day' else AMBIENT[time],
+                lights=[] if time == 'day' else [('pool', 960, 700, 1000, .6)],
+                bulbs=[] if time == 'day' else [(1580, 300, 180, '#DCE6FF', 50)], spots=[(520, 1010), (960, 1010), (1400, 1010)])
+
+
 SETS = dict(office=set_office, home=set_home, street=set_street, skyline=set_skyline, board=set_board, table=set_table,
-            void=set_void, black=set_black, map=set_map)
+            void=set_void, black=set_black, map=set_map, stone_age_cave=set_stone_age_cave,
+            prehistoric_savanna=set_prehistoric_savanna, river_valley_ancient=set_river_valley_ancient)

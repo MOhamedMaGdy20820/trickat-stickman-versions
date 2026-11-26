@@ -102,6 +102,14 @@ DOCS = dict(newspaper=doc_newspaper, letter=doc_letter, contract=doc_contract, r
 
 
 # ---------------------------------------------------------------- icons (centred, ~300 px)
+def _flame(c, x, y, w, h, t, ph, v, a=255):
+    sw = 8 * math.sin(t * 4.6 + ph)
+    p = skia.Path(); p.moveTo(x - w / 2, y)
+    p.cubicTo(x - w * .72, y - h * .34, x - w * .24 + sw, y - h * .58, x + sw * .55, y - h)
+    p.cubicTo(x + w * .58 + sw, y - h * .56, x + w * .72, y - h * .26, x + w / 2, y)
+    p.close(); c.drawPath(p, fp(v, a)); return p
+
+
 def ic_bulb(c, t, o):
     for k, a in ((260, 20), (190, 30)): c.drawCircle(0, -40, k, fp('#FFE9A0', a))
     circ(c, 0, -40, 120, '#FFE27A', LW); rect(c, -56, 70, 56, 150, '#A0A4B0', LW, r=10)
@@ -246,10 +254,119 @@ def ic_shopping(c, t, o):
     label(c, o.get('text', 'خصم'), 0, 70, 70, '#FFFFFF', font=MARKER, align='center', skew=0)
 
 
+def ic_stone_spear(c, t, o):
+    lean = o.get('lean', -18); c.save(); c.rotate(lean)
+    line(c, -6, 155, 8, -92, 26, INK); line(c, -6, 155, 8, -92, 13, '#8A5A32')
+    for y in (-30, 28, 86): c.drawLine(-2, y, 10, y - 34, ink(3, '#5E3A22', 190))
+    poly(c, [(8, -80), (-20, -122), (-5, -118), (-24, -168), (14, -132), (10, -144), (36, -108), (14, -102)], '#C9D3D8', LW)
+    line(c, -12, -86, 18, -78, LW * .6, '#E6EDF0'); line(c, -10, -108, 12, -118, LW * .5, '#8D9AA2')
+    for k in range(4): line(c, -14, -78 + k * 9, 20, -70 + k * 9, 5, '#D8C8A0')
+    c.restore()
+
+
+def ic_campfire(c, t, o):
+    for a_ in (-22, 20):
+        c.save(); c.rotate(a_); rect(c, -118, 68, 118, 104, '#7A4A2E', LW, r=12)
+        circ(c, -118, 86, 17, '#B98A5A', LW * .7); circ(c, 118, 86, 17, '#B98A5A', LW * .7); c.restore()
+    line(c, -90, 108, 90, 74, LW * .8, '#4E3020')
+    outer = _flame(c, 0, 64, 116, 150, t, 0, '#FF7A2F', 235)
+    _flame(c, -8, 58, 82, 112, t, 1.7, '#FF9A3C', 245)
+    _flame(c, 4, 54, 48, 72, t, 3.1, '#FFE27A', 255)
+    c.drawPath(outer, ink(LW * .6, INK, 130))
+    for i in range(4):
+        u = (t * .55 + i * .25) % 1
+        c.drawCircle(math.sin(t * 4 + i * 2) * (28 + i * 8), 20 - u * 110, 11 + u * 18, fp('#D8D8D8', 105 * (1 - u)))
+    for i in range(5):
+        a_ = t * 2.2 + i * 1.3; c.drawCircle(math.sin(a_) * 58, 32 - ((t * 34 + i * 29) % 96), 3.2, fp('#FFD98A', 190))
+
+
+def ic_torch(c, t, o):
+    c.drawCircle(8, -92, 112, sp(radial(8, -92, 112, [col('#FF9A3C', 70), col('#FF9A3C', 22), col('#FF9A3C', 0)], [0, .45, 1]), blend=skia.BlendMode.kPlus))
+    line(c, -2, 160, 10, -54, 28, INK); line(c, -2, 160, 10, -54, 14, '#8A5A32')
+    for k in range(3): line(c, -12 + k, -30 + k * 10, 17 + k, -24 + k * 10, 5, '#D8C8A0')
+    outer = _flame(c, 10, -50, 72, 112, t, .4, '#FF7A2F', 235)
+    _flame(c, 8, -48, 48, 80, t, 2.2, '#FF9A3C', 245)
+    _flame(c, 12, -46, 28, 52, t, 3.6, '#FFE27A', 255)
+    c.drawPath(outer, ink(LW * .55, INK, 120))
+    for i in range(2):
+        u = (t * .4 + i * .5) % 1
+        c.drawCircle(10 + math.sin(t * 2 + i) * 18, -112 - u * 70, 9 + u * 14, fp('#D8D8D8', 90 * (1 - u)))
+
+
+def ic_mammoth(c, t, o):
+    sw = 8 * math.sin(t * 1.7)
+    for x in (-96, -42, 24, 70): rect(c, x - 19, 52, x + 19, 145, '#6E4428', LW * .8, r=10)
+    oval(c, -136, -88, 118, 70, '#8A5A3C', LW)
+    oval(c, 34, -100, 142, 18, '#9A6640', LW * .9)
+    trunk = skia.Path(); trunk.moveTo(120, -20); trunk.cubicTo(160 + sw, 12, 154 + sw, 90, 116 + sw, 118)
+    trunk.cubicTo(96 + sw, 130, 82 + sw, 106, 98 + sw, 92)
+    c.drawPath(trunk, ink(34, INK)); c.drawPath(trunk, ink(24, '#8A5A3C'))
+    for sx in (-1, 1):
+        tusk = skia.Path(); tusk.moveTo(102 + sx * 8, 2); tusk.cubicTo(150 + sx * 12, 8, 162 + sx * 8, -60, 124 + sx * 20, -114)
+        c.drawPath(tusk, ink(19, INK)); c.drawPath(tusk, ink(11, '#F4EFE2'))
+    rnd = random.Random(o.get('seed', 2))
+    for i in range(36):
+        x, y = rnd.uniform(-122, 96), rnd.uniform(-76, 54)
+        if ((x + 9) / 126) ** 2 + ((y + 9) / 80) ** 2 < 1:
+            c.drawLine(x, y, x + rnd.uniform(-9, 9), y + rnd.uniform(8, 20), ink(3, '#5A3824', 170))
+    circ(c, 82, -54, 8, INK, 0); c.drawCircle(84, -57, 2.4, fp('#FFFFFF', 230))
+
+
+def ic_boulder(c, t, o):
+    rnd = random.Random(o.get('seed', 3)); pts = []
+    for i in range(11):
+        a = 2 * math.pi * i / 11; k = rnd.uniform(.78, 1.12)
+        pts.append((126 * k * math.cos(a), 96 * k * math.sin(a)))
+    poly(c, pts, o.get('color', '#79736C'), LW)
+    for i in (1, 4, 7, 9):
+        q = pts[i]; c.drawLine(-24, -18, q[0], q[1], ink(LW * .55, '#4B4848', 170))
+    line(c, -46, 24, -18, 4, LW * .6, '#4B4848'); line(c, 24, -48, 48, -20, LW * .5, '#C0B6A4', 190)
+    for i in range(6):
+        x, y = rnd.uniform(-100, 100), rnd.uniform(-70, 70)
+        c.drawCircle(x, y, rnd.uniform(2, 5), fp('#B5AB98', 110))
+
+
+def ic_flint_tools(c, t, o):
+    def tool(cx, cy, ang, head):
+        c.save(); c.translate(cx, cy); c.rotate(ang)
+        line(c, 0, 145, 0, -90, 24, INK); line(c, 0, 145, 0, -90, 12, '#8A5A32')
+        for k in range(3): line(c, -13, -68 + k * 11, 13, -64 + k * 11, 5, '#D8C8A0')
+        if head == 'axe':
+            poly(c, [(-8, -78), (-50, -112), (-34, -136), (0, -112), (38, -140), (56, -108), (10, -76)], '#B9C4C8', LW)
+            line(c, -34, -114, -12, -88, LW * .5, '#E6EDF0'); line(c, 20, -124, 42, -106, LW * .5, '#7D8A91')
+        else:
+            oval(c, -46, -132, 46, -82, '#8D8A86', LW)
+            poly(c, [(-40, -126), (-12, -116), (-30, -96)], '#B8B4AB', LW * .4)
+        c.restore()
+    tool(-22, 0, -28, 'axe'); tool(24, 6, 24, 'hammer')
+
+
+def ic_cave_painting(c, t, o):
+    rnd = random.Random(o.get('seed', 5))
+    slab = skia.Path(); slab.moveTo(-158, -130); slab.lineTo(-58, -148); slab.lineTo(42, -132); slab.lineTo(158, -146)
+    slab.lineTo(148, 132); slab.lineTo(38, 146); slab.lineTo(-62, 128); slab.lineTo(-152, 142); slab.close()
+    shape(c, slab, '#B79B72', LW)
+    for i in range(34): c.drawCircle(rnd.uniform(-140, 140), rnd.uniform(-124, 124), rnd.uniform(1.5, 4), fp('#8A6B4C', 95))
+    red = ink(9, '#8C3B2E'); charcoal = ink(8, '#3B3130')
+    c.drawOval(skia.Rect(-124, -62, 26, 18), red)
+    c.drawLine(-112, 12, -116, 74, red); c.drawLine(-50, 12, -44, 74, red)
+    poly(c, [(16, -46), (54, -66), (62, -34), (26, -16)], '#8C3B2E', 0)
+    c.drawLine(54, -60, 76, -92, red); c.drawLine(38, -64, 52, -96, red)
+    line(c, -124, -50, -150, -78, LW * .8, '#8C3B2E'); line(c, -150, -78, -160, -54, LW * .8, '#8C3B2E')
+    c.drawCircle(96, -74, 10, fp('#3B3130'))
+    c.drawLine(96, -62, 94, -6, charcoal); c.drawLine(96, -46, 62, -24, charcoal); c.drawLine(96, -44, 126, -62, charcoal)
+    c.drawLine(94, -8, 68, 48, charcoal); c.drawLine(94, -8, 122, 44, charcoal)
+    line(c, 126, -86, 84, 58, LW * .8, '#8C3B2E'); line(c, 84, 58, 76, 40, LW * .8, '#8C3B2E')
+    for i in range(3): c.drawCircle(-92 + i * 46, 88, 13, fp('#8C3B2E', 170))
+    line(c, -18, 92, -8, 112, LW * .7, '#8C3B2E'); line(c, 18, 92, 26, 112, LW * .7, '#8C3B2E')
+
+
 ICONS = dict(bulb=ic_bulb, brain=ic_brain, clock=ic_clock, moneybag=ic_moneybag, coins=ic_coins, house=ic_house, trophy=ic_trophy,
              heart=ic_heart, lock=ic_lock, hourglass=ic_hourglass, warning=ic_warning, laptop=ic_laptop, gift=ic_gift, book=ic_book,
              phone=ic_phone, chart_up=lambda c, t, o: ic_chart(c, t, o, True), chart_down=lambda c, t, o: ic_chart(c, t, o, False),
-             calendar=ic_calendar, target=ic_target, car=ic_car, money=ic_money, marshmallow=ic_marshmallow, shopping=ic_shopping)
+             calendar=ic_calendar, target=ic_target, car=ic_car, money=ic_money, marshmallow=ic_marshmallow, shopping=ic_shopping,
+             stone_spear=ic_stone_spear, campfire=ic_campfire, torch=ic_torch, mammoth=ic_mammoth, boulder=ic_boulder,
+             flint_tools=ic_flint_tools, cave_painting=ic_cave_painting)
 
 
 def draw_prop(c, name, x, y, s, t, rot=0, **o):

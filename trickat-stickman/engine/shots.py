@@ -181,7 +181,8 @@ class Wide(Shot):
 
     def __init__(self, *a):
         super().__init__(*a); self.setname = self.setname or "office"
-        floor = {"office": 1024, "home": 1030, "street": 1000, "skyline": 1000, "board": 1060, "void": 1010}.get(self.setname, 1010)
+        floor = {"office": 1024, "home": 1030, "street": 1000, "skyline": 1000, "board": 1060, "void": 1010,
+                 "stone_age_cave": 1010, "prehistoric_savanna": 1010, "river_valley_ancient": 1010}.get(self.setname, 1010)
         chars = self.spec.get("chars", [])
         default_x = {1: [1000], 2: [700, 1250], 3: [520, 960, 1400]}.get(len(chars), [300 + i * 300 for i in range(len(chars))])
         for i, d in enumerate(chars):
