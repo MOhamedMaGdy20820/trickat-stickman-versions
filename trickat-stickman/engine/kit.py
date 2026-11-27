@@ -407,3 +407,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
 def walk_legs(phase, stride=46, lift=20):  # legs=walk_legs((t-t0)*11) with bob=7*abs(sin(phase))
     a = math.sin(phase)
     return ((-10, a * stride, max(0, math.cos(phase)) * lift), (10, -a * stride, max(0, -math.cos(phase)) * lift))
+
+
+from .animals import ANIMALS, draw_cat, draw_dog, draw_fox, draw_wolf, draw_lion, draw_tiger, draw_elephant, draw_mammoth, draw_snake, draw_ant, draw_bee, draw_pigeon, draw_eagle, draw_fish, draw_jellyfish
+

@@ -66,6 +66,10 @@ class Actor:
         sparkle = (t - tb) / .3 if ex.get('sparkle') and t - tb < 1.2 else 0
         if self.sh.dark_ok:
             c.drawOval(skia.Rect(x - 110 * self.s, self.y - 22 * self.s, x + 110 * self.s, self.y + 22 * self.s), fp((0, 0, 0), 110, blur=8))
+        if self.look.get("type") in ANIMALS:
+            ANIMALS[self.look["type"]](c, x, self.y, s=self.s, face=face, color=self.look.get("color"), t=t, pose=st.get("pose", "idle"), emotion=st.get("emotion", "neutral"), bob=bob)
+            self.head = (x, self.y - 200 * self.s)
+            return
         draw_char(c, x, self.y, self.s, self.look, face=face, eyes=eyes, mouth=mouth, brow=brow, brow_tilt=btilt, arms=arms,
                   tilt=tilt + (-4 if st["emotion"] in ("smug", "sad", "tired") else 0), bob=bob, squash=sq, sweat=sweat,
                   light=1 if face < 0 else -1, rim='#FFE6B0' if self.sh.night else None, legs=legs, pupil=ex.get('pupil', 0), sparkle=sparkle)

@@ -251,6 +251,11 @@ ICONS = dict(bulb=ic_bulb, brain=ic_brain, clock=ic_clock, moneybag=ic_moneybag,
              phone=ic_phone, chart_up=lambda c, t, o: ic_chart(c, t, o, True), chart_down=lambda c, t, o: ic_chart(c, t, o, False),
              calendar=ic_calendar, target=ic_target, car=ic_car, money=ic_money, marshmallow=ic_marshmallow, shopping=ic_shopping)
 
+# Register animals as props/icons
+for _k, _fn in ANIMALS.items():
+    ICONS[_k] = (lambda fn: (lambda c, t, o: fn(c, 0, 100, s=1.1, face=o.get('face', 1), color=o.get('color'), t=t, **o)))(_fn)
+
+
 
 def draw_prop(c, name, x, y, s, t, rot=0, **o):
     if name not in ICONS: raise ValueError(f"unknown icon '{name}'. Options: {', '.join(sorted(ICONS))}")
