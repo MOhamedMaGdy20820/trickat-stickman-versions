@@ -5,14 +5,19 @@
   sentences <P>                 list the numbered units (from timing.json, else script.txt) to use in story.json
   join      <P> a.mp3 b.mp3 ..  join voiceover parts into P/voice.wav (0.45 s pauses)
   align     <P>                 voice.* + script.txt -> P/timing.json (English speech model; NOT for Arabic)
+  cast      <P>                 render P/work/cast_sheet.png lineup for cast review & approval
+  save-cast <P> [id ..] [--as N]  save character(s) from story.json['cast'] to cast_library.json
+  approve   <P> cast [--save]   approve current cast (optionally save to cast_library.json)
+  approve   <P> --part 1,2 | all  approve shot part(s) for rendering
+  status    <P> [--part-size 10]  show pipeline status (timing, cast gate, part approvals & renders)
   plan      <P>                 check story.json against the timing; print the shot table
-  stills    <P> [--shots 0,5,9] [--fracs .3,.7] [--full]   contact sheets in P/work/sheet_*.jpg
+  parts     <P> [--part-size 10]  list 10-shot parts with their shot ranges, times and render status
+  stills    <P> [--shots 0,5,9] [--part 1,2] [--fracs .3,.7] [--full]   contact sheets in P/work/sheet_*.jpg
             (--full: full-size frames P/work/still_*.jpg, to read Arabic text closely)
-  render    <P> [--jobs N] [--shots ...] [--res 720]   render shot segments (resumable) + concat
-            (--res 720 = fast 1280x720 draft/final; the default is 1920x1080. Use the same --res for final.)
+  render    <P> [--jobs N] [--shots ...] [--part 1,2] [--parts] [--part-size 10] [--res 720] [--force]   render shots + parts
   audio     <P> [--mood M]      music + SFX + mix + loudness -> P/work/mix.wav
-  final     <P> [--title T]     mux -> P/out/<title>.mp4
-  all       <P>                 srt/align (if needed), plan, render, audio, final
+  final     <P> [--title T] [--part 1,2] [--parts] [--part-size 10]     mux -> P/out/<title>.mp4 (or _partNN.mp4)
+  all       <P> [--parts] [--part-size 10] [--force]  srt/align (if needed), plan, render, audio, final
 """
 import json, os, sys, time
 
@@ -99,12 +104,51 @@ def main():
         for s in _G["tl"].shots: build(s, _G["tl"], _G["cast"], _G["env"])
         for w in _G["tl"].warn[n0:]: print("WARNING:", w)
         if cmd == "plan": return
+    part_size = int(arg("--part-size", 10))
+    part_nums = ints(arg("--part"))
+    make_parts = "--parts" in sys.argv
+    force = "--force" in sys.argv
+    if cmd == "cast":
+        from .pipeline import render_cast_sheet
+        render_cast_sheet(P); return
+    if cmd == "save-cast":
+        from .pipeline import save_cast_to_library
+        alias = arg("--as")
+        ids = []
+        skip = False
+        for tok in sys.argv[3:]:
+            if skip: skip = False; continue
+            if tok == "--as": skip = True; continue
+            if tok.startswith("--"): continue
+            ids.append(tok)
+        save_cast_to_library(P, ids or None, alias=alias); return
+    if cmd == "approve":
+        from .pipeline import approve_cast, approve_parts
+        sub = sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3].startswith("--") else None
+        if sub == "cast":
+            approve_cast(P, save="--save" in sys.argv); return
+        approve_parts(P, part_nums=part_nums, all_parts=(sub == "all"), part_size=part_size); return
+    if cmd == "status":
+        from .pipeline import print_status
+        print_status(P, part_size=part_size); return
+    if cmd == "parts":
+        from .render import parts_info
+        for p in parts_info(P, part_size):
+            idxs = p["shots"]
+            print(f"Part {p['part']:2d}: shots {idxs[0]:3d}-{idxs[-1]:3d} ({len(idxs):2d} shots)  {p['t0']:7.2f}-{p['t1']:7.2f} ({p['t1'] - p['t0']:5.1f}s)  [{p['rendered']}/{len(idxs)} rendered]")
+        return
     if cmd == "stills":
-        from .render import stills
-        fr = [float(x) for x in arg("--fracs", ".5").split(",")]; stills(P, ints(arg("--shots")), fr, full="--full" in sys.argv); return
+        from .render import stills, parts_info
+        which = ints(arg("--shots"))
+        if part_nums is not None and which is None:
+            pinfo = {p["part"]: p["shots"] for p in parts_info(P, part_size)}
+            which = [i for pn in part_nums for i in pinfo.get(pn, [])]
+        fr = [float(x) for x in arg("--fracs", ".5").split(",")]; stills(P, which, fr, full="--full" in sys.argv); return
     if cmd in ("render", "all"):
         from .render import render_all
-        j = arg("--jobs"); render_all(P, int(j) if j else None, ints(arg("--shots")))
+        from .pipeline import check_gates
+        check_gates(P, part_nums=part_nums, part_size=part_size, force=force)
+        j = arg("--jobs"); render_all(P, int(j) if j else None, ints(arg("--shots")), part=part_nums, part_size=part_size, make_parts=make_parts)
         if cmd == "render": return
     if cmd in ("audio", "all"):
         from .audio import build, loudness
@@ -112,9 +156,18 @@ def main():
         loudness(raw, os.path.join(P, "work", "mix.wav"))
         if cmd == "audio": return
     if cmd in ("final", "all"):
-        from .audio import mux
+        from .audio import mux, mux_part
+        from .render import parts_info
         story = json.load(open(os.path.join(P, "story.json"), encoding="utf-8"))
-        mux(P, arg("--title", story.get("title", "final"))); return
+        ttl = arg("--title", story.get("title", "final"))
+        if part_nums is not None:
+            for pn in part_nums: mux_part(P, ttl, pn, part_size)
+        elif make_parts:
+            for p in parts_info(P, part_size): mux_part(P, ttl, p["part"], part_size)
+            mux(P, ttl)
+        else:
+            mux(P, ttl)
+        return
     if cmd not in ("all",): print(__doc__)
 
 

@@ -24,7 +24,7 @@ class Actor:
                             + [dict(b, t=shot.cue(b.get("at"))) for b in d.get("beats", [])], key=lambda b: b["t"])
         self.talk = shot.tl.talk_spans(shot.sh, d.get("talk", shot.spec.get("talk") if shot.spec.get("who") == d["id"] else None))
         self.walk = d.get("walk"); self.enter = d.get("enter"); self.exit = d.get("exit")
-        self.head = (self.x, self.y - 420 * self.s)
+        self.head = (self.x, self.y + body_head_cy(self.look) * self.s)
 
     def state(self, t):
         st = dict(self.base); prev = dict(self.base); tb = self.sh.t0
@@ -58,12 +58,13 @@ class Actor:
             ph = (t - t0) * 11; legs = walk_legs(ph); bob = 7 * abs(math.sin(ph)); tilt = 3 * math.sin(ph)
             face = .7 if (self.walk and self.walk[1] > self.walk[0]) or self.enter == "left" or (self.exit == "right" and K(t, t1 - 1.1, 1) > 0) else -.7
         m = self.mouth_at(t)
-        if m: mouth = {'open': 'open', 'mid': 'mid', 'closed': mouth if mouth in ('smile', 'smirk', 'flat') else 'flat'}[m]; bob += 3 if m == 'open' else 0
-        if eyes != 'closed' and blink(t, 2.5, self.ph): eyes = 'closed'
+        if m: mouth = {'open': 'open', 'mid': 'mid', 'closed': mouth if mouth in ('smile', 'smirk', 'flat', 'frown', 'grin') else 'flat'}[m]; bob += 3 if m == 'open' else 0
+        if eyes not in ('closed', 'happy_arc', 'squint') and blink(t, 2.5, self.ph): eyes = 'closed'
         if st["pose"] in ("facepalm",): eyes = 'closed'
         sq = .06 * math.sin(K(t, t0, .26) * math.pi) + (.06 * math.sin(K(t, tb, .26) * math.pi) if tb > t0 else 0)
         sweat = (t - t0) * 1.1 if ex.get('sweat') else -1
         sparkle = (t - tb) / .3 if ex.get('sparkle') and t - tb < 1.2 else 0
+        if ex.get('shiver'): x += 2.5 * math.sin(t * 45)
         if self.sh.dark_ok:
             c.drawOval(skia.Rect(x - 110 * self.s, self.y - 22 * self.s, x + 110 * self.s, self.y + 22 * self.s), fp((0, 0, 0), 110, blur=8))
         if self.look.get("type") in ANIMALS:
@@ -72,8 +73,10 @@ class Actor:
             return
         draw_char(c, x, self.y, self.s, self.look, face=face, eyes=eyes, mouth=mouth, brow=brow, brow_tilt=btilt, arms=arms,
                   tilt=tilt + (-4 if st["emotion"] in ("smug", "sad", "tired") else 0), bob=bob, squash=sq, sweat=sweat,
-                  light=1 if face < 0 else -1, rim='#FFE6B0' if self.sh.night else None, legs=legs, pupil=ex.get('pupil', 0), sparkle=sparkle)
-        self.head = (x, self.y + HEAD_CY * self.s)
+                  light=1 if face < 0 else -1, rim='#FFE6B0' if self.sh.night else None, legs=legs, pupil=ex.get('pupil', 0), sparkle=sparkle,
+                  blush=ex.get('blush', False), anger=ex.get('anger', False), gloom=ex.get('gloom', False), tears=ex.get('tears', False),
+                  whip=(st["pose"] == "whip"), whip_t=t - tb)
+        self.head = (x, self.y + body_head_cy(self.look) * self.s)
 
 
 class Shot:
@@ -506,6 +509,100 @@ class Versus(Shot):
     def default_zoom(self): return 1.04
 
 
+class CameraFix(Wide):
+    """Intro: character reaches toward camera to fix its angle, steps back, turns away, walks, turns back.
+    Usage in story.json:
+        {"kind": "fix_camera", "who": "narrator1", "set": "office",
+         "chars": [{"id": "narrator1", "pose": "present", "emotion": "confident"}],
+         "fix_dur": 2.5, "cam_tilt": 11}
+    """
+    kind = "fix_camera"
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        dur = self.t1 - self.t0
+        self.fix_dur = min(self.spec.get("fix_dur", 2.5), dur * 0.6)
+        self.cam_tilt0 = self.spec.get("cam_tilt", 11.0)
+        who = self.spec.get("who")
+        self.fix_idx = 0
+        if who:
+            for i, ac in enumerate(self.actors):
+                if ac.d["id"] == who: self.fix_idx = i; break
+        click_t = self.t0 + self.fix_dur * 0.22
+        self.shakes.append(click_t)
+        self.events.append(("thud", click_t))
+
+    def camera(self, u):
+        t = self.t0 + u * (self.t1 - self.t0)
+        fu = K(t, self.t0, self.fix_dur)
+        # Read the normal camera config for smooth handoff
+        z_cfg = self.cam.get("zoom", [1.0, self.default_zoom()])
+        f_cfg = self.cam.get("focus", [[960, 545], [960, 545]])
+        if isinstance(f_cfg[0], (int, float)): f_cfg = [f_cfg, f_cfg]
+        if fu >= 1.0:
+            post_u = K(t, self.t0 + self.fix_dur, max(0.01, self.t1 - self.t0 - self.fix_dur))
+            e = ease(post_u); z = lerp(z_cfg[0], z_cfg[1], e)
+            fx = lerp(f_cfg[0][0], f_cfg[1][0], e); fy = lerp(f_cfg[0][1], f_cfg[1][1], e)
+            return z, fx, fy, self.cam.get("rot", 0) * (e - 0.5)
+        # --- Fix phase camera ---
+        click = ease_out(K(fu, 0.18, 0.12))
+        tilt = self.cam_tilt0 * (1.0 - click)
+        if click < 1: tilt += 1.8 * math.sin(t * 18) * (1.0 - click)
+        z = lerp(1.28, z_cfg[0], ease(K(fu, 0.15, 0.55)))
+        fx = lerp(960, f_cfg[0][0], ease(K(fu, 0.3, 0.5)))
+        fy = lerp(420, f_cfg[0][1], ease(K(fu, 0.22, 0.5)))
+        return z, fx, fy, tilt
+
+    def world(self, c, t):
+        fu = K(t, self.t0, self.fix_dur)
+        if fu >= 1.0: super().world(c, t); return
+        self.draw_bg(c)
+        main = self.actors[self.fix_idx] if self.actors else None
+        for i, a in enumerate(self.actors):
+            if i != self.fix_idx: a.draw(c, t)
+        if not main: self.world_props(c, t); return
+        # --- Phase interpolants ---
+        # reach(0-0.22) → retract(0.22-0.40) → stepback+turn(0.40-0.65) → walk away(0.65-0.85) → face camera(0.85-1.0)
+        p_retract = ease(K(fu, 0.22, 0.18))
+        p_step = ease(K(fu, 0.40, 0.25))
+        p_face = ease(K(fu, 0.85, 0.15))
+        # Scale: big close-up → normal
+        s = lerp(2.0, main.s, ease(K(fu, 0.22, 0.45)))
+        # X position: center → target
+        x = lerp(960, main.x, ease(K(fu, 0.35, 0.45)))
+        # Face direction: toward camera → turn away → face back
+        if fu < 0.22: face = 0.5
+        elif fu < 0.40: face = lerp(0.5, 0.2, p_retract)
+        elif fu < 0.65: face = lerp(0.2, -0.85, p_step)
+        elif fu < 0.85: face = -0.85
+        else: face = lerp(-0.85, main.face, p_face)
+        # Arms: reaching up → down → into target pose
+        if fu < 0.22: arms = ('down', 'hat')
+        elif fu < 0.40: arms = ('down', ('hat', 'down', p_retract))
+        elif fu < 0.85: arms = ('down', 'down')
+        else:
+            tp = POSES.get(main.base.get('pose', 'idle'), POSES['idle'])
+            arms = tuple(('down', tp[i], p_face) if tp[i] != 'down' else 'down' for i in range(2))
+        # Walking legs during movement phases
+        walking = 0.35 < fu < 0.95; legs = None
+        bob = 2 + 2 * math.sin(t * 3 + main.ph); tilt = 1.4 * math.sin(t * 2.2 + main.ph)
+        if walking:
+            ph = (t - self.t0) * 11; legs = walk_legs(ph); bob = 7 * abs(math.sin(ph)); tilt = 3 * math.sin(ph)
+        # Expression: neutral while fixing → target emotion after
+        em_key = 'neutral' if fu < 0.40 else main.base.get('emotion', 'neutral')
+        eyes, mouth, brow, btilt, ex = EMOTIONS.get(em_key, EMOTIONS['neutral'])
+        if eyes not in ('closed', 'happy_arc', 'squint') and blink(t, 2.5, main.ph): eyes = 'closed'
+        # Squash on phase transitions
+        sq = sum(0.08 * math.sin(K(fu, pt, 0.06) * math.pi) for pt in (0.22, 0.40, 0.65, 0.85))
+        # Draw
+        if self.dark_ok:
+            c.drawOval(skia.Rect(x - 110 * s, main.y - 22 * s, x + 110 * s, main.y + 22 * s), fp((0, 0, 0), 110, blur=8))
+        draw_char(c, x, main.y, s, main.look, face=face, eyes=eyes, mouth=mouth,
+                  brow=brow, brow_tilt=btilt, arms=arms, tilt=tilt, bob=bob, squash=sq,
+                  light=1 if face < 0 else -1, rim='#FFE6B0' if self.night else None, legs=legs)
+        self.world_props(c, t)
+
+
 class Crowd(Shot):
     kind = "crowd"; vig = .55
 
@@ -540,7 +637,7 @@ class Crowd(Shot):
 
 
 KINDS = dict(wide=Wide, dialogue=Wide, walk=Walk, closeup=Closeup, title=Title, skyline=Skyline, table=Table, map=Map, chart=Chart,
-             counter=Counter, icon=Icon, list=ListItem, versus=Versus, crowd=Crowd)
+             counter=Counter, icon=Icon, list=ListItem, versus=Versus, crowd=Crowd, fix_camera=CameraFix)
 
 
 def build(sh, tl, cast, env):

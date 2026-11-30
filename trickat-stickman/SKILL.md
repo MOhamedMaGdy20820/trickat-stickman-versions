@@ -60,8 +60,13 @@ Read `references/story-format.md` fully, and look at `examples/arabic-marshmallo
 - Cue mid-shot events with **words copied from that shot's units** (`"at": "الفلوس"`). Matching ignores tashkeel and spelling variants (أ/إ/آ/ا, ة/ه, ى/ي) and a leading و/ف/ب/ل/ال, so `"at": "فلوس"` also finds `والفلوس`.
 - For 10-15 min videos, write the shots in chunks (one chapter at a time) and run `plan` after each chunk.
 
-### 3. Plan check
+### 3. Plan check & Approval Gates
 Run `python3 -m engine plan <P>`. It prints the shot table (times, length, whips) and warnings: uncovered units, cue words not found, shots shorter than 6 frames. Fix every warning. Split shots longer than about 10 s, and merge fragments shorter than 1.5 s into a neighbour.
+
+Before rendering, preview and approve the **Cast** and **Shots**:
+- `python3 -m engine cast <P>` → renders `<P>/work/cast_sheet.png` for user review. Approve with `python3 -m engine approve <P> cast` (add `--save` to save characters to `cast_library.json` for reuse, or use `save-cast <P> [id] [--as name]`).
+- `python3 -m engine stills <P> --part 1` → renders contact sheets for user review. Approve with `python3 -m engine approve <P> --part 1` (or `all`).
+- `python3 -m engine status <P>` → shows timing, cast gate, and per-part approval/render status. (`render` blocks unapproved cast/parts unless `--force` is passed.)
 
 ### 4. Look check (before the long render)
 - Run `python3 -m engine stills <P>`. It writes contact sheets of every shot's mid-frame to `<P>/work/sheet_N.jpg` (24 per sheet). For a closer look: `--shots 3,8,12 --fracs .2,.6,.95`, and add `--full` to get full-size frames (`<P>/work/still_*.jpg`) when you need to read the Arabic clearly.

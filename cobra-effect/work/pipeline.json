@@ -1,0 +1,30 @@
+{
+  "cast_hash": "87c491ee4685",
+  "cast_approved": false,
+  "parts": {
+    "1": {
+      "hash": "b4e3b4e284c2",
+      "approved": false
+    },
+    "2": {
+      "hash": "a52d2d113229",
+      "approved": false
+    },
+    "3": {
+      "hash": "015263b1ab64",
+      "approved": false
+    },
+    "4": {
+      "hash": "eb30603738ac",
+      "approved": false
+    },
+    "5": {
+      "hash": "a141fff6dad2",
+      "approved": false
+    },
+    "6": {
+      "hash": "e63e676d1230",
+      "approved": false
+    }
+  }
+}

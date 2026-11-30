@@ -1,0 +1,49 @@
+{
+  "official": {
+    "skin": "#E6BE8E",
+    "outfit": "suit",
+    "color": "#2E3E66",
+    "hair": "slick",
+    "glasses": true,
+    "shirt": "#F4EFE2",
+    "tie": "#A8232B",
+    "hair_col": "#1C1B22",
+    "hat_col": "#2E2E38",
+    "hat_band": "#7E1C24"
+  },
+  "citizen": {
+    "skin": "#C99C6E",
+    "outfit": "hoodie",
+    "color": "#D4823A",
+    "hair": "short",
+    "shirt": "#F4EFE2",
+    "tie": "#A8232B",
+    "hair_col": "#1C1B22",
+    "hat_col": "#2E2E38",
+    "hat_band": "#7E1C24"
+  },
+  "teacher": {
+    "skin": "#EBC79C",
+    "outfit": "sweater",
+    "color": "#2F6B45",
+    "hair": "curly",
+    "glasses": true,
+    "shirt": "#F4EFE2",
+    "tie": "#A8232B",
+    "hair_col": "#1C1B22",
+    "hat_col": "#2E2E38",
+    "hat_band": "#7E1C24"
+  },
+  "cobra": {
+    "type": "snake",
+    "color": "#4CAF50",
+    "skin": "#E6BE8E",
+    "outfit": "suit",
+    "shirt": "#F4EFE2",
+    "tie": "#A8232B",
+    "hair": "short",
+    "hair_col": "#1C1B22",
+    "hat_col": "#2E2E38",
+    "hat_band": "#7E1C24"
+  }
+}

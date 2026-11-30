@@ -1,0 +1,635 @@
+{
+  "title": "قانون الكوبرا",
+  "mood": "mystery",
+  "cast": {
+    "official": {
+      "skin": "tan",
+      "body": "chubby",
+      "outfit": "suit",
+      "color": "#2E3E66",
+      "hair": "slick",
+      "glasses": true
+    },
+    "citizen": {
+      "skin": "olive",
+      "body": "buff",
+      "outfit": "hoodie",
+      "color": "#D4823A",
+      "hair": "short"
+    },
+    "teacher": {
+      "skin": "fair",
+      "body": "tall",
+      "outfit": "sweater",
+      "color": "#2F6B45",
+      "hair": "curly",
+      "glasses": true
+    },
+    "cobra": {
+      "type": "snake",
+      "color": "#4CAF50"
+    },
+    "narrator": {
+      "preset": "narrator2",
+      "body": "slim"
+    }
+  },
+  "shots": [
+    {
+      "kind": "fix_camera",
+      "set": "office",
+      "time": "night",
+      "hold": 3.2,
+      "fix_dur": 2.5,
+      "cam_tilt": 11,
+      "who": "narrator",
+      "chars": [
+        { "id": "narrator", "pose": "present", "emotion": "confident", "face": -0.25 }
+      ]
+    },
+    {
+      "kind": "wide",
+      "set": "office",
+      "time": "night",
+      "s": [0],
+      "tag": "مكتب الحكومة",
+      "chars": [
+        { "id": "official", "x": 680, "face": 0.6, "emotion": "stressed", "pose": "stressed" },
+        { "id": "cobra", "x": 1150, "s": 1.1, "face": -1, "pose": "attack" }
+      ],
+      "labels": [{ "text": "قانون الكوبرا", "at": "الكوبرا", "color": "lime", "x": 1450, "y": 280 }]
+    },
+    {
+      "kind": "closeup",
+      "set": "office",
+      "time": "night",
+      "who": "official",
+      "side": "left",
+      "s": [1],
+      "emotion": "worried",
+      "pose": "facepalm",
+      "talk": true,
+      "bubble": { "who": "official", "text": "لازم نلاقي حل!", "at": "طريقة" }
+    },
+    {
+      "kind": "icon",
+      "s": [2],
+      "icons": [
+        { "name": "bulb", "label": "عندي الحل!", "at": 0.05 },
+        { "name": "moneybag", "label": "قانون ومكافأة", "at": "قانون" }
+      ]
+    },
+    {
+      "kind": "wide",
+      "set": "office",
+      "time": "day",
+      "s": [3],
+      "chars": [
+        { "id": "official", "x": 650, "face": 0.7, "emotion": "happy", "pose": "present" },
+        { "id": "citizen", "x": 1220, "face": -0.7, "emotion": "excited", "pose": "celebrate" }
+      ],
+      "labels": [{ "text": "سعادة وهناء", "at": "سعادة", "color": "gold", "x": 960, "y": 240 }]
+    },
+    {
+      "kind": "closeup",
+      "set": "office",
+      "time": "night",
+      "who": "citizen",
+      "side": "right",
+      "s": [4],
+      "emotion": "smug",
+      "pose": "think",
+      "stamp": { "text": "تفصيلة صغيرة", "at": "تفصيلة", "color": "red" }
+    },
+    {
+      "kind": "title",
+      "s": [5],
+      "text": "تأثير الكوبرا"
+    },
+
+    {
+      "kind": "title",
+      "text": "قصة الكوبرا",
+      "sub": "الفصل الأول",
+      "hold": 1.6
+    },
+    {
+      "kind": "map",
+      "s": [6],
+      "tag": "الهند · الاحتلال البريطاني",
+      "places": [
+        { "name": "لندن", "x": 450, "y": 380 },
+        { "name": "الهند", "x": 1350, "y": 620 }
+      ],
+      "vehicle": "ship",
+      "at": "الهند"
+    },
+    {
+      "kind": "wide",
+      "set": "street",
+      "time": "day",
+      "s": [7],
+      "chars": [
+        { "id": "official", "x": 620, "face": 0.8, "emotion": "worried", "pose": "point" },
+        { "id": "cobra", "x": 1150, "s": 1.15, "face": -1, "pose": "attack" }
+      ],
+      "props": [{ "icon": "money", "x": 1480, "y": 780, "s": 0.65, "at": "فلوس" }],
+      "labels": [{ "text": "مكافأة مالية", "at": "مكافآت", "color": "lime" }]
+    },
+    {
+      "kind": "closeup",
+      "set": "office",
+      "time": "day",
+      "who": "official",
+      "side": "left",
+      "s": [8],
+      "emotion": "confident",
+      "pose": "explain",
+      "talk": true,
+      "bubble": { "who": "official", "text": "فكرة عبقرية!", "at": 0.2 }
+    },
+    {
+      "kind": "versus",
+      "s": [9],
+      "left": { "who": "official", "title": "تدور في الشوارع", "emotion": "tired", "pose": "shrug", "at": 0.05 },
+      "right": { "who": "citizen", "title": "طريقة أسهل!", "emotion": "smug", "pose": "think", "at": "أسهل" }
+    },
+    {
+      "kind": "wide",
+      "set": "home",
+      "time": "night",
+      "s": [10],
+      "chars": [
+        { "id": "citizen", "x": 650, "face": 0.7, "emotion": "greedy", "pose": "celebrate" },
+        { "id": "cobra", "x": 1120, "s": 1.0, "face": -1, "pose": "idle" }
+      ],
+      "props": [{ "icon": "coins", "x": 1480, "y": 760, "s": 0.6, "at": "قرشين" }],
+      "labels": [{ "text": "مزرعة كوبرا!", "at": "مزرعه", "color": "gold" }]
+    },
+    {
+      "kind": "chart",
+      "s": [11],
+      "board": "chalk",
+      "who": "official",
+      "chart": {
+        "type": "bar",
+        "title": "عدد الكوبرا",
+        "values": [20, 45, 95],
+        "labels": ["قبل", "المكافأة", "المزارع"],
+        "highlight": 2,
+        "show_values": false,
+        "at": 0.15
+      }
+    },
+    {
+      "kind": "table",
+      "s": [12],
+      "hand": "official",
+      "items": [
+        {
+          "type": "letter",
+          "title": "قرار حكومي عاجل",
+          "text": "إلغاء نظام المكافآت فورًا",
+          "stamp": { "text": "ملغي", "at": "ألغت", "color": "red" }
+        }
+      ]
+    },
+    {
+      "kind": "crowd",
+      "set": "street",
+      "time": "night",
+      "s": [13],
+      "count": 14,
+      "emotion": "shocked",
+      "labels": [{ "text": "رموها في الشارع!", "at": "الشارع", "color": "red" }]
+    },
+    {
+      "kind": "closeup",
+      "set": "street",
+      "time": "night",
+      "who": "official",
+      "side": "right",
+      "s": [14],
+      "emotion": "shocked",
+      "pose": "facepalm",
+      "labels": [{ "text": "زادت أكتر!", "at": "زاد", "color": "red" }]
+    },
+    {
+      "kind": "icon",
+      "s": [15],
+      "icons": [
+        { "name": "warning", "label": "قصة غير مؤكدة", "at": 0.1 },
+        { "name": "book", "top": "التاريخ", "text": "أدلة", "label": "مثال موثق", "at": "موثق" }
+      ]
+    },
+
+    {
+      "kind": "title",
+      "text": "ذيول الفئران",
+      "sub": "الفصل التاني",
+      "hold": 1.6
+    },
+    {
+      "kind": "skyline",
+      "time": "day",
+      "s": [16],
+      "tag": "هانوي · 1902",
+      "labels": [{ "text": "1902", "at": "1902", "color": "gold", "font": "marker" }]
+    },
+    {
+      "kind": "table",
+      "s": [17],
+      "hand": "official",
+      "items": [
+        {
+          "type": "newspaper",
+          "title": "جريدة هانوي",
+          "text": "نظام مكافآت لصيد الفئران",
+          "stamp": { "text": "قانون جديد", "at": "مكافآت", "color": "red" }
+        }
+      ]
+    },
+    {
+      "kind": "wide",
+      "set": "street",
+      "time": "day",
+      "s": [18],
+      "chars": [
+        { "id": "citizen", "x": 850, "face": 0.5, "emotion": "happy", "pose": "hold" }
+      ],
+      "props": [{ "icon": "moneybag", "x": 1350, "y": 780, "s": 0.6, "at": "فلوس" }]
+    },
+    {
+      "kind": "closeup",
+      "set": "street",
+      "time": "day",
+      "who": "official",
+      "side": "left",
+      "s": [19],
+      "emotion": "shocked",
+      "pose": "shrug",
+      "labels": [{ "text": "فئران من غير ذيول!", "at": "ذيول", "color": "red" }]
+    },
+    {
+      "kind": "icon",
+      "s": [20],
+      "icons": [
+        { "name": "brain", "label": "حيلة ذكية", "at": "عايش" },
+        { "name": "chart_up", "label": "تكاثر مستمر", "at": "يتكاثر" }
+      ]
+    },
+    {
+      "kind": "wide",
+      "set": "home",
+      "time": "night",
+      "s": [21],
+      "chars": [
+        { "id": "citizen", "x": 960, "face": 0.0, "emotion": "greedy", "pose": "celebrate" }
+      ],
+      "labels": [{ "text": "مزارع فئران", "at": "مزارع", "color": "lime" }]
+    },
+    {
+      "kind": "versus",
+      "s": [22],
+      "left": { "who": "official", "title": "هدف الحكومة", "emotion": "sad", "pose": "shrug", "at": "تقلل" },
+      "right": { "who": "citizen", "title": "مصلحة الناس", "emotion": "greedy", "pose": "celebrate", "at": "بتستفيد" }
+    },
+    {
+      "kind": "closeup",
+      "set": "office",
+      "time": "night",
+      "who": "official",
+      "side": "left",
+      "s": [23],
+      "emotion": "thinking",
+      "pose": "explain",
+      "talk": true,
+      "labels": [{ "text": "جوهر المشكلة", "at": "المشكلة", "color": "cream" }]
+    },
+    {
+      "kind": "table",
+      "s": [24],
+      "items": [
+        {
+          "type": "contract",
+          "title": "عقد المكافأة",
+          "text": "دفع مقابل إجراء شكلي",
+          "ring_at": "النتيجة"
+        }
+      ]
+    },
+    {
+      "kind": "wide",
+      "set": "board",
+      "time": "day",
+      "s": [25],
+      "chars": [
+        { "id": "official", "x": 1520, "face": -0.7, "emotion": "worried", "pose": "point" }
+      ],
+      "labels": [{ "text": "نجاح على الورق!", "at": "الورق", "color": "red", "x": 850, "y": 420 }]
+    },
+    {
+      "kind": "title",
+      "s": [26],
+      "text": "تأثير الكوبرا"
+    },
+
+    {
+      "kind": "title",
+      "text": "حظر الكحول",
+      "sub": "الفصل التالت",
+      "hold": 1.6
+    },
+    {
+      "kind": "skyline",
+      "time": "night",
+      "s": [27],
+      "tag": "أمريكا · 1920 - 1933",
+      "labels": [{ "text": "1920 - 1933", "at": "1920", "color": "gold", "font": "marker" }]
+    },
+    {
+      "kind": "wide",
+      "set": "office",
+      "time": "day",
+      "s": [28],
+      "chars": [
+        { "id": "official", "x": 960, "face": 0.2, "emotion": "confident", "pose": "present" }
+      ],
+      "labels": [{ "text": "هدف نبيل", "at": "نبيل", "color": "sky" }]
+    },
+    {
+      "kind": "icon",
+      "s": [29],
+      "icons": [
+        { "name": "trophy", "label": "شغل أكتر", "at": 0.05 },
+        { "name": "heart", "label": "حياة أفضل", "at": "أفضل" }
+      ]
+    },
+    {
+      "kind": "closeup",
+      "set": "office",
+      "time": "night",
+      "who": "official",
+      "side": "right",
+      "s": [30],
+      "emotion": "thinking",
+      "pose": "think",
+      "labels": [{ "text": "الطلب مستمر!", "at": "الطلب", "color": "red" }]
+    },
+    {
+      "kind": "versus",
+      "s": [31],
+      "left": { "who": "official", "title": "تحت القانون", "emotion": "calm", "pose": "idle", "at": 0.05 },
+      "right": { "who": "citizen", "title": "السوق السوداء", "emotion": "smug", "pose": "pockets", "at": "رقابة" }
+    },
+    {
+      "kind": "wide",
+      "set": "street",
+      "time": "night",
+      "s": [32],
+      "chars": [
+        { "id": "citizen", "x": 750, "face": 0.7, "emotion": "smug", "pose": "pockets" }
+      ],
+      "stamp": { "text": "سوق سوداء", "at": "السودا", "color": "red" }
+    },
+    {
+      "kind": "crowd",
+      "set": "street",
+      "time": "night",
+      "s": [33],
+      "count": 14,
+      "highlight": "citizen",
+      "at": "إجرامية",
+      "labels": [{ "text": "شبكات إجرامية", "at": "إجرامية", "color": "red" }]
+    },
+    {
+      "kind": "closeup",
+      "set": "street",
+      "time": "night",
+      "who": "citizen",
+      "side": "left",
+      "s": [34],
+      "emotion": "angry",
+      "pose": "push",
+      "labels": [{ "text": "عنف وفساد", "at": "العنف", "color": "red" }]
+    },
+    {
+      "kind": "icon",
+      "s": [35, 36],
+      "icons": [
+        { "name": "warning", "label": "من غير رقابة", "at": 0.05 }
+      ],
+      "labels": [{ "text": "خطر أكبر!", "at": "أخطر", "color": "red" }]
+    },
+    {
+      "kind": "chart",
+      "s": [37],
+      "board": "chalk",
+      "chart": {
+        "type": "line",
+        "title": "الاقتصاد الإجرامي",
+        "values": [15, 40, 75, 95],
+        "labels": ["1920", "1924", "1928", "1932"],
+        "show_values": false,
+        "at": 0.15
+      }
+    },
+    {
+      "kind": "table",
+      "s": [38],
+      "hand": "official",
+      "items": [
+        {
+          "type": "newspaper",
+          "title": "أخبار أمريكا",
+          "text": "إلغاء قانون الحظر رسميًا",
+          "stamp": { "text": "ألغي 1933", "at": "1933", "color": "red" }
+        }
+      ]
+    },
+    {
+      "kind": "closeup",
+      "set": "office",
+      "time": "night",
+      "who": "official",
+      "side": "left",
+      "s": [39],
+      "emotion": "calm",
+      "pose": "explain",
+      "talk": true,
+      "labels": [{ "text": "افهم السبب", "at": "غلط", "color": "cream" }]
+    },
+    {
+      "kind": "walk",
+      "set": "street",
+      "time": "night",
+      "s": [40, 41],
+      "chars": [
+        { "id": "citizen", "walk": [300, 1500], "emotion": "smug" }
+      ],
+      "labels": [{ "text": "سوق جديدة!", "at": "سوق", "color": "lime" }]
+    },
+
+    {
+      "kind": "title",
+      "text": "في المدرسة",
+      "sub": "الفصل الرابع",
+      "hold": 1.6
+    },
+    {
+      "kind": "wide",
+      "set": "board",
+      "time": "day",
+      "s": [42, 43],
+      "tag": "المدرسة · مكان العمل",
+      "lower_third": { "name": "المدرس", "sub": "مكافأة نسبة النجاح", "at": "المدرسين" },
+      "chars": [
+        { "id": "teacher", "x": 1480, "face": -0.7, "emotion": "happy", "pose": "present" }
+      ],
+      "props": [{ "icon": "coins", "x": 650, "y": 780, "s": 0.6, "at": "مكافأة" }]
+    },
+    {
+      "kind": "counter",
+      "s": [44],
+      "value": { "from": 60, "to": 98, "suffix": "%", "at": "أكبر" },
+      "caption": "نسبة النجاح",
+      "icon": "trophy"
+    },
+    {
+      "kind": "closeup",
+      "set": "board",
+      "time": "day",
+      "who": "teacher",
+      "side": "right",
+      "s": [45],
+      "emotion": "thinking",
+      "pose": "think",
+      "bubble": { "who": "teacher", "text": "فيه طريقة أسهل!", "at": "أسهل" }
+    },
+    {
+      "kind": "table",
+      "s": [46],
+      "hand": "teacher",
+      "items": [
+        {
+          "type": "letter",
+          "title": "ورقة الامتحان",
+          "text": "أسئلة سهلة ودرجات أعلى",
+          "stamp": { "text": "ناجح!", "at": "الامتحان", "color": "green" }
+        }
+      ]
+    },
+    {
+      "kind": "versus",
+      "s": [47],
+      "left": { "who": "teacher", "title": "الطالب ينجح", "emotion": "smug", "pose": "celebrate", "at": 0.05 },
+      "right": { "who": "official", "title": "الطالب يتعلم", "emotion": "worried", "pose": "shrug", "at": "يتعلم" }
+    },
+    {
+      "kind": "chart",
+      "s": [48],
+      "board": "white",
+      "chart": {
+        "type": "bar",
+        "title": "نسبة النجاح",
+        "values": [65, 98],
+        "labels": ["قبل", "بعد"],
+        "suffix": "%",
+        "highlight": 1,
+        "at": 0.15
+      }
+    },
+    {
+      "kind": "closeup",
+      "set": "board",
+      "time": "day",
+      "who": "official",
+      "side": "left",
+      "s": [49],
+      "emotion": "worried",
+      "pose": "shrug",
+      "labels": [{ "text": "التعليم اتحسن؟", "at": "اتحسن", "color": "red", "x": 1420 }]
+    },
+    {
+      "kind": "icon",
+      "s": [50, 51],
+      "icons": [
+        { "name": "target", "label": "الرقم بدل الهدف", "at": 0.05 }
+      ],
+      "stamp": { "text": "فخ الأرقام", "at": "الرقم", "color": "red" }
+    },
+
+    {
+      "kind": "title",
+      "text": "الدراما والعصافير",
+      "sub": "الفصل الخامس",
+      "hold": 1.6
+    },
+    {
+      "kind": "map",
+      "s": [52],
+      "tag": "كوريا الشمالية",
+      "places": [
+        { "name": "كوريا الجنوبية", "x": 550, "y": 600 },
+        { "name": "كوريا الشمالية", "x": 1250, "y": 420 }
+      ],
+      "vehicle": "ship",
+      "at": "كوريا"
+    },
+    {
+      "kind": "icon",
+      "s": [53, 54],
+      "icons": [
+        { "name": "lock", "label": "عقوبات شديدة", "at": "شديدة" },
+        { "name": "laptop", "top": "ممنوع", "text": "دراما", "label": "محتوى أجنبي", "at": "الجنوبية" }
+      ]
+    },
+    {
+      "kind": "closeup",
+      "set": "street",
+      "time": "night",
+      "who": "citizen",
+      "side": "right",
+      "s": [55],
+      "emotion": "smug",
+      "pose": "pockets",
+      "labels": [{ "text": "طرق غير قانونية", "at": "قانونية", "color": "lime" }]
+    },
+    {
+      "kind": "wide",
+      "set": "street",
+      "time": "night",
+      "s": [56, 57],
+      "chars": [
+        { "id": "official", "x": 650, "face": 0.7, "emotion": "angry", "pose": "point" },
+        { "id": "citizen", "x": 1250, "face": -0.7, "emotion": "nervous", "pose": "hold" }
+      ],
+      "labels": [{ "text": "أصعب وأغلى!", "at": "أصعب", "color": "red" }]
+    },
+    {
+      "kind": "crowd",
+      "set": "street",
+      "time": "night",
+      "s": [58],
+      "count": 16,
+      "emotion": "nervous",
+      "labels": [{ "text": "سوق سرية", "at": "سرية", "color": "red" }]
+    },
+    {
+      "kind": "wide",
+      "set": "skyline",
+      "time": "dusk",
+      "s": [59],
+      "tag": "الصين · حملة العصافير",
+      "chars": [
+        { "id": "official", "x": 850, "face": 0.2, "emotion": "thinking", "pose": "explain" },
+        { "id": "cobra", "x": 1200, "s": 1.0, "face": -1, "pose": "idle" }
+      ],
+      "polaroid": {
+        "at": "الصين",
+        "who": "official",
+        "caption": "تأثير الكوبرا!"
+      }
+    }
+  ]
+}

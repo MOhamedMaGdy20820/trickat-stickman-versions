@@ -163,9 +163,44 @@ def render_shot(args):
     return i, "rendered", time.time() - t_start
 
 
-def render_all(P, jobs=None, only=None):
+def parts_info(P, part_size=10):
+    """Group shots into parts of `part_size` (default 10). Returns list of part dicts."""
+    setup(P); tl = _G["tl"]; segs = os.path.join(P, "work", SEGS)
+    n = len(tl.shots); out = []
+    for k, s0 in enumerate(range(0, n, part_size), 1):
+        idxs = list(range(s0, min(s0 + part_size, n)))
+        t0, t1 = tl.shots[idxs[0]]["t0"], tl.shots[idxs[-1]]["t1"]
+        done = sum(1 for i in idxs if os.path.exists(os.path.join(segs, f"{i:04d}.mp4")))
+        out.append(dict(part=k, shots=idxs, t0=t0, t1=t1, rendered=done))
+    return out
+
+
+def concat_part(P, part_num, part_size=10):
+    """Concatenate the shots of `part_num` into work/parts/part_NN.mp4."""
+    info = [p for p in parts_info(P, part_size) if p["part"] == part_num]
+    if not info: raise SystemExit(f"unknown part {part_num}")
+    idxs = info[0]["shots"]; segs = os.path.join(P, "work", SEGS)
+    missing = [i for i in idxs if not os.path.exists(os.path.join(segs, f"{i:04d}.mp4"))]
+    if missing: print(f"part {part_num} not rendered yet:", missing); return None
+    pdir = os.path.join(P, "work", "parts"); os.makedirs(pdir, exist_ok=True)
+    lst = os.path.join(pdir, f"list_{part_num:02d}.txt")
+    with open(lst, "w") as fh:
+        for i in idxs: fh.write(f"file '../{SEGS}/{i:04d}.mp4'\n")
+    out = os.path.join(pdir, f"part_{part_num:02d}.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
+    print(f"part {part_num} ->", out); return out
+
+
+def render_all(P, jobs=None, only=None, part=None, part_size=10, make_parts=False):
     setup(P); tl = _G["tl"]; os.makedirs(os.path.join(P, "work", SEGS), exist_ok=True)
-    idx = list(range(len(tl.shots))) if only is None else only
+    pnums = [part] if isinstance(part, int) else (list(part) if part else None)
+    if pnums is not None and only is None:
+        pinfo = {p["part"]: p["shots"] for p in parts_info(P, part_size)}
+        only = []
+        for pn in pnums:
+            if pn not in pinfo: raise SystemExit(f"unknown part {pn} (valid: 1..{len(pinfo)})")
+            only.extend(pinfo[pn])
+    idx = list(range(len(tl.shots))) if only is None else list(only)
     idx.sort(key=lambda i: -(tl.shots[i]["f1"] - tl.shots[i]["f0"]))  # longest first balances the pool
     jobs = jobs or max(1, (os.cpu_count() or 2) - (0 if (os.cpu_count() or 2) <= 2 else 1))
     t0 = time.time(); done = 0; frames = sum(tl.shots[i]["f1"] - tl.shots[i]["f0"] for i in idx); fdone = 0
@@ -179,6 +214,10 @@ def render_all(P, jobs=None, only=None):
         eta = el / max(fdone, 1) * (frames - fdone)
         print(f"[{done}/{len(idx)}] shot {i} {st} {dt:.0f}s | {fdone / FPS:.0f}/{frames / FPS:.0f}s of video | ETA {eta / 60:.1f} min", flush=True)
     if jobs != 1: pool.close(); pool.join()
+    if pnums is not None:
+        for pn in pnums: concat_part(P, pn, part_size)
+    elif make_parts:
+        for p in parts_info(P, part_size): concat_part(P, p["part"], part_size)
     concat(P)
 
 

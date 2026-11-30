@@ -804,63 +804,121 @@ def draw_mammoth(c, x, y, s=1.0, face=1.0, color='#5D4037', t=0.0, pose='idle', 
 
 # ---------------------------------------------------------------- 9. Snake
 def draw_snake(c, x, y, s=1.0, face=1.0, color='#4CAF50', t=0.0, pose='idle', emotion='neutral', bob=0.0, **_):
-    """S-curved snake. Supports pose='attack' (reared up strike + wide open fanged jaws)."""
+    """Detailed cobra with seamless coiled body, tapered tail, flared hood, and forked tongue. Supports pose='attack'."""
     lw = max(4.0, LW * .8 / s)
     _flip(c, x, y - bob, s, face)
     body_col = color or '#4CAF50'
-    belly_col = shade(body_col, 1.3)
-    dark_col = shade(body_col, .75)
+    belly_col = '#EDE0A6'
+    dark_col = shade(body_col, .72)
     atk = _is_attack(pose)
 
-    c.drawOval(skia.Rect(-120, -12, 120, 12), fp((0, 0, 0), 50, blur=6))
+    c.drawOval(skia.Rect(-125, -12, 125, 14), fp((0, 0, 0), 55, blur=6))
 
-    sp = skia.Path()
+    hx, hy = (72, -190) if atk else (72, -154)
+    hw = 54 if atk else 44
+    hh = 100 if atk else 84
+    nx, ny = hx - 14, hy + hh  # exact junction between Part 1 (hood) and Part 2 (middle neck)
+
+    # --- PART 3: Tail / Ground Coil (drawn behind) ---
+    tail_coil = skia.Path()
+    tail_coil.moveTo(-138, -24)  # sharp tail tip on left
+    tail_coil.cubicTo(-110, -14, -76, -34, -10, -34)
+    tail_coil.cubicTo(56, -34, 70, -14, 46, 2)
+    tail_coil.cubicTo(22, 14, -56, 14, -88, 0)
+    tail_coil.cubicTo(-108, -10, -124, -14, -138, -24)
+    tail_coil.close()
+    shape(c, tail_coil, dark_col, lw)
+
+    # --- PART 2: Middle Neck & Body (connects at exact hood junction nx ± 12, ny) ---
+    mid_body = skia.Path()
+    mid_body.moveTo(nx - 12, ny - 4)
+    mid_body.cubicTo(nx - 24, ny + 36, 10, -38, -12, -36)
+    mid_body.cubicTo(-44, -34, -72, -26, -64, -10)
+    mid_body.cubicTo(-56, 4, 4, 4, 28, -8)
+    mid_body.cubicTo(48, -18, nx + 26, ny + 32, nx + 12, ny - 4)
+    mid_body.close()
+    shape(c, mid_body, body_col, lw)
+
+    # Subtle spots centered inside Part 2
+    for sx_, sy_ in ((-42, -14), (-16, -16), (12, -18)):
+        c.drawCircle(sx_, sy_, 3.8, fp(dark_col))
+
+    # --- PART 1: Flared Cobra Hood + Head ---
+    hood = skia.Path()
+    hood.moveTo(hx - 12, hy - 18)
+    hood.cubicTo(hx - hw - 16, hy - 8, hx - hw * 0.85, hy + hh * 0.58, nx - 12, ny)
+    hood.quadTo(nx, ny + 6, nx + 12, ny)
+    hood.cubicTo(hx + hw * 0.65, hy + hh * 0.58, hx + hw * 0.60, hy - 2, hx + 14, hy - 12)
+    hood.close()
+    c.drawPath(hood, fp(body_col))
+    hood_edge = skia.Path()
+    hood_edge.moveTo(hx - 12, hy - 18)
+    hood_edge.cubicTo(hx - hw - 16, hy - 8, hx - hw * 0.85, hy + hh * 0.58, nx - 12, ny)
+    hood_edge.moveTo(nx + 12, ny)
+    hood_edge.cubicTo(hx + hw * 0.65, hy + hh * 0.58, hx + hw * 0.60, hy - 2, hx + 14, hy - 12)
+    c.drawPath(hood_edge, ink(lw, INK))
+
+    # Inner lighter throat / hood belly tapering smoothly
+    throat = skia.Path()
+    throat.moveTo(hx - 8, hy - 2)
+    throat.cubicTo(hx - hw * 0.52, hy + 10, hx - hw * 0.40, hy + hh * 0.58, nx - 7, ny - 2)
+    throat.quadTo(nx, ny + 2, nx + 7, ny - 2)
+    throat.cubicTo(hx + hw * 0.34, hy + hh * 0.58, hx + hw * 0.32, hy + 10, hx + 8, hy - 2)
+    throat.close()
+    shape(c, throat, belly_col, lw * .55)
+
+    # Ventral hood ribs + dark spectacle eye-spot
+    for ry in (0.22, 0.40, 0.58, 0.76):
+        yy = hy + hh * ry
+        half_w = (hw * 0.30) * (1.0 - 0.55 * ry)
+        cx_ = lerp(hx, nx, ry)
+        c.drawLine(cx_ - half_w, yy, cx_ + half_w, yy, ink(lw * .5, '#9E8D54'))
+    circ(c, hx - hw * 0.50, hy + hh * 0.24, 5.5, dark_col, lw * .4)
+    circ(c, hx - hw * 0.50, hy + hh * 0.24, 2.2, '#F1C40F', 0)
+
+    # Back spots along coiled body
+    for sx_, sy_ in ((-58, -32), (-24, -29), (14, -18), (-42, 4), (-8, 5)):
+        c.drawCircle(sx_, sy_, 4.5, fp(dark_col))
+
     if atk:
-        sp.moveTo(-100, -10)
-        sp.quadTo(-55, -35, -15, -14)
-        sp.quadTo(30, 10, 40, -80)
-        sp.quadTo(45, -150, 80, -170)
-        hx, hy = 88, -175
-    else:
-        sp.moveTo(-110, -10)
-        sp.quadTo(-70, -45, -30, -14)
-        sp.quadTo(20, 20, 60, -40)
-        sp.quadTo(75, -95, 95, -120)
-        hx, hy = 100, -125
-
-    c.drawPath(sp, ink(lw * 4.4, body_col))
-    c.drawPath(sp, ink(lw * 2.0, belly_col))
-
-    if atk:
-        # Open striking mouth with 2 sharp fangs
+        # Open striking jaws with 2 sharp fangs
         jaw = skia.Path()
-        jaw.moveTo(hx - 18, hy - 14); jaw.lineTo(hx + 34, hy - 26); jaw.lineTo(hx + 18, hy); jaw.lineTo(hx + 32, hy + 22); jaw.lineTo(hx - 18, hy + 14); jaw.close()
+        jaw.moveTo(hx - 20, hy - 14); jaw.lineTo(hx + 38, hy - 28); jaw.lineTo(hx + 18, hy); jaw.lineTo(hx + 36, hy + 24); jaw.lineTo(hx - 18, hy + 14); jaw.close()
         shape(c, jaw, '#5A1A1E', lw * .8)
-        # Top + bottom heads
-        upper = skia.Path(); upper.moveTo(hx - 24, hy); upper.quadTo(hx, hy - 32, hx + 36, hy - 26); upper.lineTo(hx + 8, hy - 4); upper.close()
-        shape(c, upper, body_col, lw * .8)
-        lower = skia.Path(); lower.moveTo(hx - 20, hy + 4); lower.quadTo(hx + 6, hy + 28, hx + 34, hy + 22); lower.lineTo(hx + 6, hy + 6); lower.close()
-        shape(c, lower, body_col, lw * .8)
-        # Sharp white fangs
-        poly(c, [(hx + 24, hy - 22), (hx + 28, hy - 6), (hx + 32, hy - 24)], '#FFFFFF', lw * .3)
-        poly(c, [(hx + 16, hy - 20), (hx + 20, hy - 6), (hx + 24, hy - 22)], '#FFFFFF', lw * .3)
-        circ(c, hx + 4, hy - 14, 6, '#F1C40F', 0)
-        c.drawLine(hx - 4, hy - 22, hx + 12, hy - 16, ink(lw * .8, '#18161B'))
-    else:
-        for t_ in (0.15, 0.35, 0.55, 0.75):
-            px_ = -110 + t_ * 205; py_ = -10 + 20 * math.sin(t_ * 3.5)
-            c.drawCircle(px_, py_ - 8, 4, fp(dark_col))
-        head = skia.Path(); head.addOval(skia.Rect(hx - 26, hy - 20, hx + 26, hy + 20))
-        shape(c, head, body_col, lw)
-        circ(c, hx + 8, hy - 6, 7, '#F1C40F', 0)
-        slit = skia.Path(); slit.addRRect(skia.RRect.MakeRectXY(skia.Rect(hx + 6, hy - 11, hx + 10, hy - 1), 1, 2))
+        upper = skia.Path(); upper.moveTo(hx - 26, hy); upper.quadTo(hx, hy - 34, hx + 40, hy - 28); upper.lineTo(hx + 10, hy - 4); upper.close()
+        shape(c, upper, body_col, lw * .85)
+        lower = skia.Path(); lower.moveTo(hx - 22, hy + 4); lower.quadTo(hx + 6, hy + 30, hx + 38, hy + 24); lower.lineTo(hx + 8, hy + 6); lower.close()
+        shape(c, lower, body_col, lw * .85)
+        poly(c, [(hx + 28, hy - 24), (hx + 32, hy - 5), (hx + 36, hy - 25)], '#FFFFFF', lw * .35)
+        poly(c, [(hx + 19, hy - 22), (hx + 23, hy - 5), (hx + 27, hy - 24)], '#FFFFFF', lw * .35)
+        circ(c, hx + 4, hy - 14, 6.5, '#F1C40F', lw * .35)
+        slit = skia.Path(); slit.addRRect(skia.RRect.MakeRectXY(skia.Rect(hx + 3, hy - 18, hx + 6, hy - 10), 1, 2))
         c.drawPath(slit, fp('#18161B'))
-        tf = math.sin(t * 10.0)
-        if tf > 0.2:
-            tongue = skia.Path(); tongue.moveTo(hx + 26, hy)
-            tongue.lineTo(hx + 48, hy); tongue.lineTo(hx + 58, hy - 8)
-            tongue.moveTo(hx + 48, hy); tongue.lineTo(hx + 58, hy + 8)
-            c.drawPath(tongue, ink(lw * .7, '#E53935'))
+        c.drawLine(hx - 6, hy - 24, hx + 14, hy - 17, ink(lw * .85, INK))
+    else:
+        # Angular cobra head with brow ridge
+        head = skia.Path()
+        head.moveTo(hx - 28, hy + 4)
+        head.cubicTo(hx - 24, hy - 24, hx + 8, hy - 26, hx + 34, hy - 10)
+        head.cubicTo(hx + 38, hy + 2, hx + 28, hy + 18, hx + 4, hy + 18)
+        head.quadTo(hx - 20, hy + 18, hx - 28, hy + 4)
+        head.close()
+        shape(c, head, body_col, lw)
+        # Lighter jaw highlight + mouth line + nostril
+        c.drawLine(hx - 2, hy + 6, hx + 30, hy + 3, ink(lw * .65, INK))
+        c.drawCircle(hx + 26, hy - 5, 2.2, fp(INK))
+        # Fierce golden slit eye + brow
+        circ(c, hx + 6, hy - 7, 7, '#F1C40F', lw * .4)
+        slit = skia.Path(); slit.addRRect(skia.RRect.MakeRectXY(skia.Rect(hx + 4.5, hy - 12, hx + 7.5, hy - 2), 1, 2))
+        c.drawPath(slit, fp('#18161B'))
+        c.drawLine(hx - 4, hy - 16, hx + 16, hy - 12, ink(lw * .75, INK))
+
+    # Forked tongue (always flicking in attack, animated in idle)
+    if atk or math.sin(t * 9.0) > -0.2:
+        tongue = skia.Path(); tongue.moveTo(hx + 30, hy + 2)
+        tongue.lineTo(hx + 54, hy + 2); tongue.lineTo(hx + 66, hy - 7)
+        tongue.moveTo(hx + 54, hy + 2); tongue.lineTo(hx + 66, hy + 10)
+        c.drawPath(tongue, ink(lw * .7, '#E53935'))
     c.restore()
 
 

@@ -183,10 +183,36 @@ def loudness(src, dst, target=-14.0):
     print(f"loudness: input {js['input_i']} LUFS -> gain {gain:+.1f} dB"); return dst
 
 
+def _safe_title(title):
+    safe = re.sub(r"[^A-Za-z0-9_\-\u0621-\u064A\u0660-\u0669]+", "_", title).strip("_") or "final"
+    if os.environ.get("RM_RES", "1080") != "1080": safe += f"_{os.environ['RM_RES']}p"
+    return safe
+
+
 def mux(P, title="final"):
     v = os.path.join(P, "work", "video.mp4"); a = os.path.join(P, "work", "mix.wav")
-    safe = re.sub(r"[^A-Za-z0-9_\-\u0621-\u064A\u0660-\u0669]+", "_", title).strip("_") or "final"  # keeps Arabic letters; os.makedirs(os.path.join(P, "out"), exist_ok=True)
-    if os.environ.get("RM_RES", "1080") != "1080": safe += f"_{os.environ['RM_RES']}p"
-    out = os.path.join(P, "out", f"{safe}.mp4")
+    os.makedirs(os.path.join(P, "out"), exist_ok=True)
+    out = os.path.join(P, "out", f"{_safe_title(title)}.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", v, "-i", a, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out], check=True)
     print("final ->", out); return out
+
+
+def mux_part(P, title="final", part_num=1, part_size=10):
+    """Mux a standalone 10-shot part with its exact audio slice into out/<title>_partNN.mp4."""
+    from .render import parts_info, concat_part
+    info = [p for p in parts_info(P, part_size) if p["part"] == part_num]
+    if not info: raise SystemExit(f"unknown part {part_num}")
+    t0, t1 = info[0]["t0"], info[0]["t1"]
+    v = os.path.join(P, "work", "parts", f"part_{part_num:02d}.mp4")
+    if not os.path.exists(v):
+        v = concat_part(P, part_num, part_size)
+        if not v: raise SystemExit(f"part {part_num} video not rendered yet")
+    a = os.path.join(P, "work", "mix.wav")
+    if not os.path.exists(a):
+        from .render import voice_path
+        a = voice_path(P)
+    os.makedirs(os.path.join(P, "out"), exist_ok=True)
+    out = os.path.join(P, "out", f"{_safe_title(title)}_part{part_num:02d}.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", v, "-ss", f"{t0:.4f}", "-t", f"{max(0.1, t1 - t0):.4f}", "-i", a,
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out], check=True)
+    print(f"final part {part_num} ->", out); return out
