@@ -1,0 +1,28 @@
+#  0 wide      street      0.00-   4.21 ( 4.2s) sents 0-0      
+#  1 closeup   street      4.21-   8.01 ( 3.8s) sents 1-1      
+#  2 title                 8.01-   9.61 ( 1.6s) sents silent   
+#  3 skyline               9.61-  13.01 ( 3.4s) sents 2-2       whip
+#  4 wide      office     13.01-  16.99 ( 4.0s) sents 3-3      
+#  5 icon                 16.99-  21.44 ( 4.5s) sents 4-4      
+#  6 versus               21.44-  25.85 ( 4.4s) sents 5-5      
+#  7 crowd                25.85-  29.93 ( 4.1s) sents 6-6      
+#  8 chart                29.93-  35.94 ( 6.0s) sents 7-7      
+#  9 title                35.94-  38.69 ( 2.8s) sents 8-8      
+# 10 counter              38.69-  47.92 ( 9.2s) sents 9-10     
+# 11 list                 47.92-  55.08 ( 7.2s) sents 11-11    
+# 12 table                55.08-  61.67 ( 6.6s) sents 12-12    
+# 13 walk      street     61.67-  66.71 ( 5.0s) sents 13-13    
+# 14 table                66.71-  70.71 ( 4.0s) sents 14-14    
+# 15 wide      home       70.71-  76.60 ( 5.9s) sents 15-15    
+
+16 shots, 1.28 min, 2298 frames
+
+VARIETY CHECK
+  WARNING: shot 7: set 'void' used more than two shots in a row
+  WARNING: set 'street' is 3/16 shots (19%, limit 12%)
+  WARNING: set 'void' is 10/16 shots (62%, limit 12%)
+  WARNING: re-hook too soon: shots 2 (title) and 4 (wide) are 5.0s apart
+  WARNING: re-hook too soon: shots 4 (wide) and 6 (versus) are 8.4s apart
+  WARNING: re-hook too soon: shots 6 (versus) and 9 (title) are 14.5s apart
+  WARNING: re-hook too soon: shots 9 (title) and 10 (counter) are 2.8s apart
+  WARNING: re-hook too soon: shots 10 (counter) and 15 (wide) are 32.0s apart

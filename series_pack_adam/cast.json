@@ -1,0 +1,17 @@
+{
+  "adam": {"skin": "tan", "outfit": "hoodie", "color": "#34435F", "hair": "short", "hair_col": "#1D1B23", "headphones": "on", "item": "mug", "eye_bags": false},
+  "adam_dream": {"skin": "tan", "outfit": "tshirt", "color": "#F2C14E", "hair": "slick", "hair_col": "#24202A", "headphones": "neck", "item": "brush", "glow": "#BFE8FF", "scarf": true, "scarf_col": "#FFE6A0"},
+  "adam_proud": {"skin": "tan", "outfit": "tshirt", "color": "#3E9A56", "hair": "short", "hair_col": "#1D1B23", "headphones": "neck", "item": "palette", "glow": "#FFE0A4"},
+  "critic": {"skin": "#3A3238", "outfit": "suit", "color": "#17151C", "hair": "none", "hat": "fedora", "hat_col": "#17151C", "glasses": true, "silhouette": true, "scale": 1.04},
+  "friend": {"skin": "light", "outfit": "hoodie", "color": "#FF9A3C", "hair": "curly", "hair_col": "#6A3F2A", "headphones": "neck", "scale": 0.96},
+  "pro_creator": {"skin": "tan", "outfit": "tshirt", "color": "#C8242C", "hair": "short", "hair_col": "#1D1B23", "hat": "cap", "hat_col": "#2E2E38", "headphones": "on", "item": "stylus", "scale": 0.98},
+  "learner": {"skin": "light", "outfit": "tshirt", "color": "#7FC8F8", "hair": "bun", "hair_col": "#5B3A28", "glasses": true, "apron": "big", "apron_col": "#F4EFE2", "item": "palette", "scale": 0.9},
+  "master": {"skin": "#40363C", "outfit": "suit", "color": "#24202A", "hair": "none", "hat": "fedora", "hat_col": "#201D25", "glasses": true, "silhouette": true, "glow": "#F2C14E", "scale": 1.06},
+  "player_beginner": {"skin": "light", "outfit": "tshirt", "color": "#7FC8F8", "kit": true, "kit_col": "#7FC8F8", "kit_stripe": "#FFFFFF", "hair": "short", "hair_col": "#2A2320", "hat": "cap", "hat_col": "#E8F4FF", "scale": 0.92},
+  "player_pro": {"skin": "tan", "outfit": "tshirt", "color": "#C8242C", "kit": true, "kit_col": "#C8242C", "kit_stripe": "#FFF6DC", "hair": "slick", "hair_col": "#17151C", "glasses": true, "scale": 0.98},
+  "smiling_viewer": {"skin": "light", "outfit": "tshirt", "color": "#5FCB72", "hair": "bun", "hair_col": "#4A3326", "scale": 0.86},
+  "bored_viewer": {"skin": "tan", "outfit": "hoodie", "color": "#6A6A78", "hair": "short", "hair_col": "#24222A", "eye_bags": true, "scale": 0.86},
+  "commenter_viewer": {"skin": "light", "outfit": "tshirt", "color": "#FF6FA0", "hair": "long", "hair_col": "#5B3A28", "headphones": "on", "item": "phone", "scale": 0.86},
+  "supportive_viewer": {"skin": "tan", "outfit": "dress", "color": "#FFF6DC", "hair": "long", "hair_col": "#2C2020", "scarf": true, "scarf_col": "#3E9A56", "scale": 0.86},
+  "passerby": {"skin": "light", "outfit": "suit", "color": "#4C5F80", "hair": "short", "hair_col": "#6A4A32", "hat": "cap", "hat_col": "#4C5F80", "bag": true, "scale": 0.88}
+}

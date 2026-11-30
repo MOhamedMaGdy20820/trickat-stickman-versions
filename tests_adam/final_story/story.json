@@ -1,0 +1,27 @@
+{
+  "title": "آدم والنسخة اللي كونها",
+  "mood": "lofi_studio",
+  "transition_sfx": "soft",
+  "transition_sfx_db": -28,
+  "cast": {
+    "adam": {"skin": "tan", "outfit": "hoodie", "color": "#34435F", "hair": "short", "hair_col": "#1D1B23", "headphones": "on", "item": "mug", "eye_bags": false},
+    "adam_dream": {"skin": "tan", "outfit": "tshirt", "color": "#F2C14E", "hair": "slick", "hair_col": "#24202A", "headphones": "neck", "item": "brush", "glow": "#BFE8FF", "scarf": true, "scarf_col": "#FFE6A0"},
+    "adam_proud": {"skin": "tan", "outfit": "tshirt", "color": "#3E9A56", "hair": "short", "hair_col": "#1D1B23", "headphones": "neck", "item": "palette", "glow": "#FFE0A4"},
+    "critic": {"skin": "#3A3238", "outfit": "suit", "color": "#17151C", "hair": "none", "hat": "fedora", "hat_col": "#17151C", "glasses": true, "silhouette": true, "scale": 1.04},
+    "friend": {"skin": "light", "outfit": "hoodie", "color": "#FF9A3C", "hair": "curly", "hair_col": "#6A3F2A", "headphones": "neck", "scale": 0.96}
+  },
+  "shots": [
+    {"kind": "editor", "s": [0], "part": 0, "time": "night", "card": {"title": "مسودة", "text": "النسخة الأولى"}, "delete_at": "الفيديو", "publish_at": 0.82, "chars": [{"id": "adam", "pose": "typing", "emotion": "frustrated", "beats": [{"at": 0.6, "emotion": "doubtful"}]}]},
+    {"kind": "dialog", "s": [1], "part": 0, "time": "night", "chars": [{"id": "adam", "pose": "lean", "emotion": "doubtful", "talk": true}, {"id": "friend", "pose": "explain", "emotion": "neutral"}]},
+    {"kind": "versions", "s": [2], "part": 0, "time": "night", "left_label": "اللي عملته", "right_label": "اللي تخيلته", "left": {"id": "adam", "pose": "slump", "emotion": "tired", "card": {"title": "الواقع", "text": "مسودة"}}, "right": {"id": "adam_dream", "pose": "cheer", "emotion": "proud", "card": {"title": "الحلم", "text": "كاملة"}}},
+    {"kind": "twins", "s": [3], "part": 0, "time": "dusk", "ids": ["adam", "critic"], "label": "نفس الوجه.. فرق واحد", "hook": true},
+    {"kind": "feed", "s": [4], "part": 1, "cards": [{"comments": ["رأيك؟", "جميل!", "جرّب ثانية"], "at": "التعليقات"}, {"comments": ["أين البداية؟", "واصل", "فهمت"], "at": 0.7}], "sfx": [{"name": "notification", "at": "التعليقات"}]},
+    {"kind": "gap", "s": [5], "part": 1, "set": "cafe", "dashboard": {"title": "لوحة فارغة", "text": "لا جديد"}, "labels": [{"text": "بعيد عن القائمة", "at": "بعيد"}]},
+    {"kind": "sorter", "s": [6], "part": 1, "icons": ["sparkle", "sticky_note", "music_note", "trash", "brush"], "sfx": [{"name": "page_turn", "at": "الأفكار"}]},
+    {"kind": "voices", "s": [7], "part": 2, "bubbles": ["مميز!", "بطيء", "جرّب"], "hook": true, "labels": [{"text": "كلهم بيتكلموا", "at": "الناس"}]},
+    {"kind": "receding", "s": [8], "part": 2, "who": "adam", "to_scale": 0.34, "time": "day"},
+    {"kind": "reveal", "s": [9], "part": 3, "who": "adam_proud", "open_at": "الستار", "text": "ها هو", "time": "dusk"},
+    {"kind": "closeup", "s": [10], "part": 3, "who": "adam", "set": "balcony", "time": "dusk", "emotion": "relieved", "labels": [{"text": "ما فيش رقم", "at": "رقم", "color": "cream"}]},
+    {"kind": "closeup", "s": [11], "part": 3, "who": "adam_proud", "set": "park", "time": "day", "emotion": "proud", "pose": "present", "polaroid": {"at": "كمل", "who": "adam_proud", "caption": "كمل.. وكون نسخته"}}
+  ]
+}
