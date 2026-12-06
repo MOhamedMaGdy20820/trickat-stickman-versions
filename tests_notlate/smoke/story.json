@@ -1,0 +1,136 @@
+{
+ "series": "نص الطريق",
+ "title": "نص الطريق - اختبار",
+ "bookends": true,
+ "mood": "hope",
+ "cast": {
+  "kareem": {
+   "name": "كريم",
+   "role": "بطل السلسلة: راجل في نص الثلاثينات بيحاول يلحق حلمه من غير ما يخسر أهله.",
+   "skin": "tan",
+   "outfit": "tshirt",
+   "color": "#2E6F72",
+   "hair": "short",
+   "hair_col": "#1B1A20",
+   "beard": true,
+   "glasses": false
+  },
+  "dina": {
+   "name": "دينا",
+   "role": "مرات كريم وشريكته العملية؛ بتفهم قبل ما تحكم.",
+   "skin": "fair",
+   "outfit": "dress",
+   "color": "#B5524A",
+   "hair": "bun",
+   "hair_col": "#2A1C18",
+   "glasses": false
+  },
+  "hany": {
+   "name": "هاني",
+   "role": "صاحب قديم ناجح ظاهريًا؛ المقارنة معاه هي شرارة الحكاية.",
+   "skin": "olive",
+   "outfit": "suit",
+   "color": "#26395E",
+   "shirt": "#F4EFE2",
+   "tie": "#B8862A",
+   "hair": "slick",
+   "hair_col": "#16151B",
+   "hat": "fedora",
+   "hat_col": "#2B2B35",
+   "hat_band": "#6E4E24"
+  }
+ },
+ "shots": [
+  {
+   "kind": "bookend_race",
+   "hold": 2.2,
+   "who": "kareem",
+   "finish_at": 0.62
+  },
+  {
+   "kind": "journey",
+   "s": [
+    0
+   ],
+   "who": "kareem",
+   "set": "road_milestones",
+   "time": "dusk",
+   "milestones": [
+    {
+     "text": "بداية",
+     "at": 0.28,
+     "x": 410,
+     "y": 790
+    },
+    {
+     "text": "محطة",
+     "at": 0.68,
+     "x": 1110,
+     "y": 735
+    }
+   ]
+  },
+  {
+   "kind": "montage",
+   "s": [
+    1
+   ],
+   "items": [
+    {
+     "icon": "plane",
+     "label": "سفر",
+     "at": 0.12
+    },
+    {
+     "who": "dina",
+     "label": "بيت",
+     "pose": "present",
+     "emotion": "hopeful",
+     "at": 0.42,
+     "color": "#F6C7B6"
+    },
+    {
+     "who": "hany",
+     "label": "نجاح",
+     "pose": "point_up",
+     "emotion": "proud",
+     "at": 0.7,
+     "color": "#BFD9F2"
+    }
+   ]
+  },
+  {
+   "kind": "wide",
+   "s": [
+    2
+   ],
+   "set": "family_gathering",
+   "time": "night",
+   "chars": [
+    {
+     "id": "kareem",
+     "x": 720,
+     "emotion": "relieved",
+     "pose": "clap"
+    },
+    {
+     "id": "dina",
+     "x": 1190,
+     "emotion": "hopeful",
+     "pose": "present"
+    }
+   ],
+   "lights": [
+    {
+     "who": "kareem",
+     "kind": "pool"
+    }
+   ]
+  },
+  {
+   "kind": "bookend_path",
+   "hold": 2.5,
+   "who": "kareem"
+  }
+ ]
+}

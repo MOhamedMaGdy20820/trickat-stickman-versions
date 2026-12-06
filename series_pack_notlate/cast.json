@@ -1,0 +1,134 @@
+{
+  "series": "نص الطريق",
+  "slug": "not-late",
+  "note": "21 original recurring puppets. Copy only the looks you need into story.json cast; keys stay English, names and roles are Arabic. Each look has a distinct silhouette from hair, hat, glasses, beard, outfit and colour.",
+  "cast": {
+    "kareem": {
+      "name": "كريم",
+      "role": "بطل السلسلة: راجل في نص الثلاثينات بيحاول يلحق حلمه من غير ما يخسر أهله.",
+      "skin": "tan", "outfit": "tshirt", "color": "#2E6F72",
+      "hair": "short", "hair_col": "#1B1A20", "beard": true, "glasses": false
+    },
+    "dina": {
+      "name": "دينا",
+      "role": "مرات كريم وشريكته العملية؛ بتفهم قبل ما تحكم.",
+      "skin": "fair", "outfit": "dress", "color": "#B5524A",
+      "hair": "bun", "hair_col": "#2A1C18", "glasses": false
+    },
+    "hany": {
+      "name": "هاني",
+      "role": "صاحب قديم ناجح ظاهريًا؛ المقارنة معاه هي شرارة الحكاية.",
+      "skin": "olive", "outfit": "suit", "color": "#26395E",
+      "shirt": "#F4EFE2", "tie": "#B8862A", "hair": "slick", "hair_col": "#16151B",
+      "hat": "fedora", "hat_col": "#2B2B35", "hat_band": "#6E4E24"
+    },
+    "salem": {
+      "name": "سالم",
+      "role": "أبو كريم؛ راجل هادي بيعبّر عن الحب بالشغل مش بالكلام.",
+      "skin": "brown", "outfit": "sweater", "color": "#6F7A4A",
+      "hair": "short", "hair_col": "#4A4440", "moustache": true, "glasses": true
+    },
+    "amal": {
+      "name": "أمل",
+      "role": "أم كريم؛ بتحفظ البيت من غير ضجة وبتعرف اللحظة اللي ابنها محتاجها.",
+      "skin": "light", "outfit": "dress", "color": "#7A3C62",
+      "hair": "bun", "hair_col": "#302424", "glasses": false
+    },
+    "youssef": {
+      "name": "يوسف",
+      "role": "ابن كريم المراهق؛ حلمه كبير وصبره لسه بيتعلم.",
+      "skin": "tan", "outfit": "hoodie", "color": "#C98A2E",
+      "hair": "curly", "hair_col": "#1C1818", "glasses": false
+    },
+    "lina": {
+      "name": "لينا",
+      "role": "بنت كريم الصغيرة؛ بتسأل الأسئلة اللي الكبار بيخافوا منها.",
+      "skin": "fair", "outfit": "tshirt", "color": "#D95C7A",
+      "hair": "long", "hair_col": "#3A211B", "glasses": false
+    },
+    "sitt_nadia": {
+      "name": "ست نادية",
+      "role": "جدة كريم؛ ذاكرتها خزان الحكايات وضمير العيلة.",
+      "skin": "light", "outfit": "dress", "color": "#8A7A8E",
+      "hair": "bun", "hair_col": "#9A9690", "glasses": true
+    },
+    "adel": {
+      "name": "عادل",
+      "role": "زميل كريم في الشغل؛ بيمثل الرضا بالقليل والخوف من التغيير.",
+      "skin": "brown", "outfit": "suit", "color": "#5A5E68",
+      "shirt": "#E8E4D8", "tie": "none", "hair": "short", "hair_col": "#211E1E", "moustache": true
+    },
+    "mariam": {
+      "name": "مريم",
+      "role": "مرشدة كريم؛ نجحت متأخر وعارفة إن الطريق مش خط مستقيم.",
+      "skin": "olive", "outfit": "suit", "color": "#6D2E46",
+      "shirt": "#F7EEDC", "tie": "none", "hair": "long", "hair_col": "#241A20", "glasses": true
+    },
+    "tarek": {
+      "name": "طارق",
+      "role": "صاحب مشروع صغير؛ متحمس ومندفع وبيتعلم من كل خسارة.",
+      "skin": "tan", "outfit": "hoodie", "color": "#D06A2E",
+      "hair": "curly", "hair_col": "#201A16", "hat": "cap", "hat_col": "#3E6B57"
+    },
+    "hanan": {
+      "name": "حنان",
+      "role": "مدرسة يوسف؛ بتشوف في الولاد اللي محدش شايفه.",
+      "skin": "fair", "outfit": "dress", "color": "#5E8A6E",
+      "hair": "bun", "hair_col": "#2B2018", "glasses": true
+    },
+    "ramzy": {
+      "name": "أستاذ رمزي",
+      "role": "مدير الشركة؛ بيفكر بالأرقام وبينسى إن ورا كل رقم حد.",
+      "skin": "light", "outfit": "suit", "color": "#303440",
+      "shirt": "#F2EEE4", "tie": "#7E1C24", "hair": "bald", "hair_col": "#6E6A66", "moustache": true
+    },
+    "salma": {
+      "name": "سلمى",
+      "role": "دكتورة العيلة؛ صوت العقل وقت الأزمة.",
+      "skin": "brown", "outfit": "suit", "color": "#E4E8EA",
+      "shirt": "#2E6F72", "tie": "none", "hair": "bun", "hair_col": "#211A16", "glasses": true
+    },
+    "fathy": {
+      "name": "فتحي",
+      "role": "نجار قديم؛ بيعرف قيمة الشغل اليدوي والوقت اللي بيتحط فيه.",
+      "skin": "dark", "outfit": "sweater", "color": "#7A5636",
+      "hair": "bald", "hair_col": "#5A4A3E", "beard": true
+    },
+    "hoda": {
+      "name": "هدى",
+      "role": "جارة كريم؛ بتقارن حياتها بحياة الناس على السوشيال ميديا.",
+      "skin": "tan", "outfit": "dress", "color": "#3C7A78",
+      "hair": "long", "hair_col": "#1C1618", "glasses": false
+    },
+    "dawoud": {
+      "name": "داوود",
+      "role": "سواق تاكسي؛ بيشوف المدينة من كرسي واحد وسمع كل الحكايات.",
+      "skin": "olive", "outfit": "tshirt", "color": "#8A7A52",
+      "hair": "short", "hair_col": "#2A2520", "moustache": true, "hat": "cap", "hat_col": "#5A4A38"
+    },
+    "kamal": {
+      "name": "كابتن كمال",
+      "role": "مدرب معتزل؛ بيعلم إن الخسارة جزء من التمرين.",
+      "skin": "brown", "outfit": "sweater", "color": "#7A343A",
+      "hair": "bald", "hair_col": "#5A4A40", "moustache": true
+    },
+    "nour": {
+      "name": "نور",
+      "role": "بنت خالة كريم؛ بتحلم بالسفر وبتحسب كل خطوة.",
+      "skin": "fair", "outfit": "hoodie", "color": "#8B6AA8",
+      "hair": "long", "hair_col": "#2A1B24", "glasses": false
+    },
+    "adam": {
+      "name": "آدم",
+      "role": "طفل من العيلة؛ بيقول الحقيقة من غير فلتر.",
+      "skin": "tan", "outfit": "tshirt", "color": "#4A8FBF",
+      "hair": "short", "hair_col": "#211A14", "glasses": false
+    },
+    "sara": {
+      "name": "سارة",
+      "role": "بنت الجيران؛ بتحب الرسم وبتشوف العالم بألوان.",
+      "skin": "brown", "outfit": "dress", "color": "#D9A83C",
+      "hair": "curly", "hair_col": "#2E1E16", "glasses": false
+    }
+  }
+}
